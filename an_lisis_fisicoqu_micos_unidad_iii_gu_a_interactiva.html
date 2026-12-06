@@ -1,0 +1,1971 @@
+<!DOCTYPE html>
+<html lang="es" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Análisis Fisicoquímicos • Unidad III (Guía Interactiva)</title>
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              850: '#10192e',
+              900: '#0b1120',
+              950: '#060a14',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Estilos base y utilidades de animación */
+    * {
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Scrollbar limpio para barra de pestañas horizontal en móvil */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Perspectiva 3D para Flashcards Leitner */
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+    .transform-style-3d {
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .backface-hidden {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+
+    /* Animación de vibración suave al fallar en minijuego */
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+    .animate-shake {
+      animation: shake 0.4s ease-in-out;
+    }
+
+    /* Animación de entrada suave */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-enter {
+      animation: fadeSlideUp 0.3s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-navy-900 dark:text-slate-100 transition-colors duration-300 min-h-screen flex flex-col">
+
+  <!-- TOAST DE NOTIFICACIONES (Sin alert ni confirm) -->
+  <div id="toast-container" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none flex flex-col items-center gap-2 w-[90%] max-w-sm"></div>
+
+  <!-- MODAL DE CONFIRMACIÓN PERSONALIZADO -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div class="bg-white dark:bg-navy-850 border border-slate-200 dark:border-slate-700 rounded-2xl max-w-sm w-full p-6 shadow-2xl animate-enter">
+      <div class="w-12 h-12 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-600 dark:text-amber-400 flex items-center justify-center text-2xl mb-4">
+        🔄
+      </div>
+      <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">¿Reiniciar todo tu progreso?</h3>
+      <p class="text-sm text-slate-600 dark:text-slate-300 mb-6">
+        Se borrarán las preguntas marcadas como dominadas para que puedas empezar tu repaso desde cero.
+      </p>
+      <div class="flex gap-3">
+        <button id="cancel-reset-btn" class="flex-1 py-2.5 px-4 rounded-xl font-semibold text-sm bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
+          Cancelar
+        </button>
+        <button id="confirm-reset-btn" class="flex-1 py-2.5 px-4 rounded-xl font-semibold text-sm bg-rose-600 hover:bg-rose-700 text-white shadow-md shadow-rose-600/20 transition">
+          Sí, reiniciar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ENCABEZADO MOTIVADOR + PROGRESO GLOBAL -->
+  <header class="bg-white dark:bg-navy-850 border-b border-slate-200/80 dark:border-slate-800 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-4xl mx-auto px-4 pt-4 pb-3">
+      <!-- Fila Superior: Título + Controles Tema/Reset -->
+      <div class="flex items-start justify-between gap-3 mb-3">
+        <div>
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-indigo-50 text-indigo-700 dark:bg-indigo-950/80 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800/60 mb-1.5">
+            <span>🧪 Análisis de Alimentos</span>
+            <span>•</span>
+            <span>Prof. M.C. Ricardo Oropeza</span>
+          </div>
+          <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-snug">
+            Guía Interactiva de Estudio • Unidad III: Análisis Fisicoquímicos
+          </h1>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="theme-toggle" aria-label="Cambiar tema claro/oscuro" title="Cambiar tema" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-amber-300 transition">
+            <span id="theme-icon" class="text-base leading-none">🌙</span>
+          </button>
+          <button id="reset-progress-btn" aria-label="Reiniciar progreso" title="Reiniciar progreso" class="p-2.5 rounded-xl bg-slate-100 hover:bg-rose-50 dark:bg-slate-800 dark:hover:bg-rose-950/50 text-slate-600 hover:text-rose-600 dark:text-slate-300 dark:hover:text-rose-400 transition">
+            <span class="text-base leading-none">↺</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Barra de Progreso Global -->
+      <div class="bg-slate-100/80 dark:bg-navy-900/90 rounded-xl p-2.5 border border-slate-200/70 dark:border-slate-800">
+        <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
+          <span class="text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
+            <span id="motivation-emoji">🌱</span>
+            <span id="motivation-text">¡Tú puedes con estos nombres raros!</span>
+          </span>
+          <span class="text-indigo-600 dark:text-indigo-400 font-bold">
+            <span id="mastered-count">0</span> de 44 conceptos dominados (<span id="mastered-percent">0</span>%)
+          </span>
+        </div>
+        <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+          <div id="global-progress-bar" class="h-full bg-gradient-to-r from-indigo-500 via-purple-500 to-emerald-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- NAVEGACIÓN DE 5 PESTAÑAS (Scroll horizontal suave en móvil) -->
+      <nav aria-label="Metodologías de estudio" class="flex gap-1.5 overflow-x-auto no-scrollbar pt-3 -mx-1 px-1">
+        <button data-tab="mapa" class="tab-btn active shrink-0 flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-indigo-600 text-white shadow-sm shadow-indigo-600/25">
+          <span>🗺️</span>
+          <span>Mapa & Trucos</span>
+        </button>
+        <button data-tab="flashcards" class="tab-btn shrink-0 flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800/80 dark:text-slate-300 dark:hover:bg-slate-800">
+          <span>🗂️</span>
+          <span>Flashcards Leitner</span>
+        </button>
+        <button data-tab="conecta" class="tab-btn shrink-0 flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800/80 dark:text-slate-300 dark:hover:bg-slate-800">
+          <span>🧩</span>
+          <span>Conecta Nombres</span>
+        </button>
+        <button data-tab="examen" class="tab-btn shrink-0 flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800/80 dark:text-slate-300 dark:hover:bg-slate-800">
+          <span>🎯</span>
+          <span>Simulador Examen</span>
+        </button>
+        <button data-tab="tablas" class="tab-btn shrink-0 flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800/80 dark:text-slate-300 dark:hover:bg-slate-800">
+          <span>⚡</span>
+          <span>Tabla Express</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-5">
+
+    <!-- ========================================================= -->
+    <!-- PESTAÑA 1: MAPA DE ESTUDIO & TRUCOS (CHUNKING + MNEMOTECNIA) -->
+    <!-- ========================================================= -->
+    <section id="tab-mapa" class="tab-panel animate-enter space-y-4">
+      <!-- Buscador y Filtro de Estado -->
+      <div class="bg-white dark:bg-navy-850 p-3.5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-3">
+        <div class="relative">
+          <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm">🔍</span>
+          <input
+            type="text"
+            id="mapa-search"
+            placeholder="Busca un nombre raro o tema (ej. Fehling, Dornic, Quevenne, NOM, carne...)"
+            class="w-full pl-10 pr-9 py-2.5 rounded-xl text-sm bg-slate-100/80 dark:bg-navy-900 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-slate-800 dark:text-slate-100 placeholder:text-slate-400"
+          />
+          <button id="clear-search-btn" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 text-xs font-bold">
+            ✕
+          </button>
+        </div>
+
+        <!-- Filtros por Bloque Temático (6 Bloques) -->
+        <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5" id="bloque-filters">
+          <button data-bloque="all" class="bloque-chip active shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white">
+            Todos (44)
+          </button>
+          <button data-bloque="1" class="bloque-chip shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+            🍎 1. General y Frutas (1-8)
+          </button>
+          <button data-bloque="2" class="bloque-chip shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+            🥩 2. Cárnicos (9-14)
+          </button>
+          <button data-bloque="3" class="bloque-chip shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+            🌾 3. Cereales y Harinas (15-21)
+          </button>
+          <button data-bloque="4" class="bloque-chip shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+            💧 4. Bebidas, Agua y Kcal (22-27)
+          </button>
+          <button data-bloque="5" class="bloque-chip shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+            🥛 5. Lácteos y Leche (28-35)
+          </button>
+          <button data-bloque="6" class="bloque-chip shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+            🧪 6. Aceites, Néctares y Más (36-44)
+          </button>
+        </div>
+      </div>
+
+      <!-- Contador de resultados -->
+      <div class="flex items-center justify-between px-1 text-xs text-slate-500 dark:text-slate-400">
+        <span id="mapa-result-count">Mostrando 44 preguntas</span>
+        <label class="inline-flex items-center gap-1.5 cursor-pointer select-none font-medium">
+          <input type="checkbox" id="mapa-only-pending" class="rounded text-indigo-600 focus:ring-indigo-500" />
+          <span>Solo pendientes</span>
+        </label>
+      </div>
+
+      <!-- Lista de Tarjetas de Estudio -->
+      <div id="mapa-cards-container" class="space-y-3.5"></div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PESTAÑA 2: FLASHCARDS LEITNER (RECUERDO ACTIVO 3D)          -->
+    <!-- ========================================================= -->
+    <section id="tab-flashcards" class="tab-panel hidden animate-enter space-y-4">
+      <!-- Controles superiores de Flashcards -->
+      <div class="bg-white dark:bg-navy-850 p-3.5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <select id="fc-bloque-select" class="flex-1 min-w-[200px] py-2 px-3 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-navy-900 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="all">📚 Todos los sectores (44 tarjetas)</option>
+            <option value="1">🍎 Bloque 1: Generalidades y Frutas (1-8)</option>
+            <option value="2">🥩 Bloque 2: Productos Cárnicos (9-14)</option>
+            <option value="3">🌾 Bloque 3: Cereales y Harinas (15-21)</option>
+            <option value="4">💧 Bloque 4: Bebidas, Agua y Calorías (22-27)</option>
+            <option value="5">🥛 Bloque 5: Lácteos y Leche (28-35)</option>
+            <option value="6">🧪 Bloque 6: Aceites, Néctares e Indicadores (36-44)</option>
+          </select>
+
+          <button id="fc-shuffle-btn" class="py-2 px-3.5 rounded-xl text-xs sm:text-sm font-bold bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/80 dark:hover:bg-indigo-900 text-indigo-700 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800 transition">
+            🔀 Barajar
+          </button>
+        </div>
+
+        <div class="flex items-center justify-between text-xs">
+          <label class="inline-flex items-center gap-2 cursor-pointer select-none font-semibold text-slate-700 dark:text-slate-300">
+            <input type="checkbox" id="fc-only-failed" class="rounded text-indigo-600 focus:ring-indigo-500" />
+            <span>Estudiar solo las que me fallan</span>
+          </label>
+          <span id="fc-counter" class="font-bold text-indigo-600 dark:text-indigo-400">Tarjeta 1 de 44</span>
+        </div>
+      </div>
+
+      <!-- Contenedor de la Tarjeta 3D -->
+      <div id="fc-stage" class="perspective-1000 w-full">
+        <div id="fc-card" class="relative w-full min-h-[340px] sm:min-h-[360px] transform-style-3d cursor-pointer select-none">
+          <!-- FRENTE DE LA TARJETA -->
+          <div class="backface-hidden absolute inset-0 bg-white dark:bg-navy-850 rounded-3xl border-2 border-slate-200/90 dark:border-slate-700/90 shadow-lg p-6 flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-2">
+              <span id="fc-front-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">
+                Bloque 1
+              </span>
+              <span id="fc-front-status" class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">
+                Pregunta #1
+              </span>
+            </div>
+
+            <div class="my-auto py-4 text-center">
+              <p class="text-[11px] font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-2">
+                Intenta responder mentalmente antes de voltear
+              </p>
+              <h2 id="fc-question" class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white leading-snug">
+                ¿Cuál es la norma que rige el etiquetado de alimentos y bebidas no alcohólicas?
+              </h2>
+            </div>
+
+            <div class="text-center">
+              <span class="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/60 px-4 py-2 rounded-full">
+                <span>👆 Toca la tarjeta para ver la respuesta</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- REVERSO DE LA TARJETA -->
+          <div class="backface-hidden rotate-y-180 absolute inset-0 bg-gradient-to-br from-indigo-50 via-white to-emerald-50/50 dark:from-navy-850 dark:via-navy-850 dark:to-indigo-950/40 rounded-3xl border-2 border-indigo-400/60 dark:border-indigo-500/50 shadow-xl p-5 sm:p-6 flex flex-col justify-between overflow-y-auto">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+                ✅ Respuesta Correcta
+              </span>
+              <span id="fc-back-num" class="text-xs font-bold text-slate-400">#1</span>
+            </div>
+
+            <div class="space-y-3 my-auto">
+              <p id="fc-answer" class="text-sm sm:text-base font-semibold text-slate-800 dark:text-slate-100 leading-relaxed">
+                NOM-051-SCFI/SSA1-2010
+              </p>
+
+              <div class="bg-amber-50/90 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 rounded-2xl p-3">
+                <p class="text-xs font-extrabold text-amber-800 dark:text-amber-300 mb-0.5">
+                  💡 Truco de Memoria:
+                </p>
+                <p id="fc-trick" class="text-xs sm:text-sm text-amber-900 dark:text-amber-200 leading-snug">
+                  Truco aquí
+                </p>
+              </div>
+            </div>
+
+            <div class="text-center pt-2">
+              <span class="text-[11px] font-semibold text-slate-400">
+                Usa los botones de abajo para calificar tu recuerdo
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Estado vacío si completó todas las tarjetas -->
+      <div id="fc-empty-state" class="hidden bg-white dark:bg-navy-850 rounded-3xl border border-slate-200 dark:border-slate-800 p-8 text-center space-y-3">
+        <div class="text-4xl">🎉</div>
+        <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">¡No tienes tarjetas pendientes en este filtro!</h3>
+        <p class="text-sm text-slate-600 dark:text-slate-300">
+          Ya dominaste todas las preguntas seleccionadas. Desactiva el filtro de pendientes o elige otro sector.
+        </p>
+      </div>
+
+      <!-- Botones de Control Leitner -->
+      <div id="fc-controls" class="space-y-2.5">
+        <div class="grid grid-cols-2 gap-3">
+          <button id="fc-fail-btn" class="py-3.5 px-4 rounded-2xl font-extrabold text-sm bg-amber-100 hover:bg-amber-200 dark:bg-amber-950/70 dark:hover:bg-amber-900/80 text-amber-800 dark:text-amber-300 border border-amber-300/80 dark:border-amber-700/70 transition active:scale-[0.98]">
+            Todavía me falla 🔁
+          </button>
+          <button id="fc-pass-btn" class="py-3.5 px-4 rounded-2xl font-extrabold text-sm bg-emerald-600 hover:bg-emerald-700 text-white shadow-md shadow-emerald-600/25 transition active:scale-[0.98]">
+            ¡Ya me la sé! ✅
+          </button>
+        </div>
+
+        <div class="flex items-center justify-between gap-2 pt-1">
+          <button id="fc-prev-btn" class="py-2 px-4 rounded-xl text-xs font-bold bg-white dark:bg-navy-850 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            ← Anterior
+          </button>
+          <button id="fc-flip-btn" class="py-2 px-4 rounded-xl text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 transition">
+            🔄 Voltear tarjeta
+          </button>
+          <button id="fc-next-btn" class="py-2 px-4 rounded-xl text-xs font-bold bg-white dark:bg-navy-850 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            Siguiente →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PESTAÑA 3: CONECTA NOMBRES RAROS (GAMIFICACIÓN)            -->
+    <!-- ========================================================= -->
+    <section id="tab-conecta" class="tab-panel hidden animate-enter space-y-4">
+      <div class="bg-white dark:bg-navy-850 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-base font-extrabold text-slate-900 dark:text-white">🧩 Conecta Nombres Raros</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">
+            Toca un término raro a la izquierda y luego su significado correcto a la derecha.
+          </p>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800/60 text-xs font-extrabold text-amber-700 dark:text-amber-300">
+            🔥 Racha: <span id="match-streak">0</span>
+          </div>
+          <button id="match-new-round-btn" class="py-2 px-3.5 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition">
+            Nueva Ronda
+          </button>
+        </div>
+      </div>
+
+      <!-- Pista dinámica cuando falla -->
+      <div id="match-hint-box" class="hidden bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800/70 rounded-2xl p-3 text-xs text-rose-800 dark:text-rose-200 font-medium animate-enter">
+        <span class="font-extrabold">💡 Pista: </span><span id="match-hint-text"></span>
+      </div>
+
+      <!-- Tablero de 2 columnas (Izquierda: Término raro / Derecha: Definición) -->
+      <div id="match-board" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="space-y-2">
+          <p class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 px-1">
+            1. Nombre raro / Norma / Indicador
+          </p>
+          <div id="match-left-col" class="space-y-2"></div>
+        </div>
+        <div class="space-y-2">
+          <p class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 px-1">
+            2. ¿Qué mide o qué es?
+          </p>
+          <div id="match-right-col" class="space-y-2"></div>
+        </div>
+      </div>
+
+      <!-- Celebración al completar las 6 parejas -->
+      <div id="match-complete-card" class="hidden bg-gradient-to-br from-emerald-50 to-indigo-50 dark:from-emerald-950/40 dark:to-indigo-950/40 border-2 border-emerald-400/70 dark:border-emerald-600/60 rounded-3xl p-6 text-center space-y-3 animate-enter">
+        <div class="text-4xl">🏆✨</div>
+        <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">¡Ronda completada al 100%!</h3>
+        <p class="text-sm text-slate-600 dark:text-slate-300">
+          Cada vez dominas más rápido los nombres técnicos del cuestionario.
+        </p>
+        <button id="match-next-round-btn" class="py-3 px-6 rounded-2xl font-extrabold text-sm bg-emerald-600 hover:bg-emerald-700 text-white shadow-lg shadow-emerald-600/25 transition">
+          Jugar otra ronda de 6 parejas →
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PESTAÑA 4: SIMULADOR DE EXAMEN (PRÁCTICA DE RECUPERACIÓN)  -->
+    <!-- ========================================================= -->
+    <section id="tab-examen" class="tab-panel hidden animate-enter space-y-4">
+      <!-- Pantalla de Configuración del Examen -->
+      <div id="exam-setup" class="bg-white dark:bg-navy-850 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-sm p-5 sm:p-6 space-y-5">
+        <div>
+          <h2 class="text-lg font-extrabold text-slate-900 dark:text-white">🎯 Simulador de Examen</h2>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+            Practica con preguntas de opción múltiple diseñadas para que no te confundan en el examen real.
+          </p>
+        </div>
+
+        <div class="space-y-2">
+          <label class="block text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            1. Elige la longitud del examen
+          </label>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5" id="exam-mode-buttons">
+            <button data-count="5" class="exam-mode-btn active p-3.5 rounded-2xl border-2 border-indigo-600 bg-indigo-50/70 dark:bg-indigo-950/60 text-left transition">
+              <div class="text-sm font-extrabold text-indigo-700 dark:text-indigo-300">⚡ Ronda Rápida</div>
+              <div class="text-xs text-slate-600 dark:text-slate-400 mt-0.5">5 preguntas • 2 min</div>
+            </button>
+            <button data-count="15" class="exam-mode-btn p-3.5 rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-navy-900 text-left transition">
+              <div class="text-sm font-extrabold text-slate-800 dark:text-slate-200">📝 Medio Examen</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">15 preguntas • Ideal</div>
+            </button>
+            <button data-count="44" class="exam-mode-btn p-3.5 rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-navy-900 text-left transition">
+              <div class="text-sm font-extrabold text-slate-800 dark:text-slate-200">🔥 Examen Completo</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Las 44 preguntas</div>
+            </button>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <label for="exam-sector-select" class="block text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            2. ¿Quieres enfocarte en algún sector específico?
+          </label>
+          <select id="exam-sector-select" class="w-full py-3 px-3.5 rounded-2xl text-sm font-semibold bg-slate-100 dark:bg-navy-900 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="all">🌐 Todos los sectores mezclados</option>
+            <option value="1">🍎 Bloque 1: Generalidades y Frutas</option>
+            <option value="2">🥩 Bloque 2: Productos Cárnicos</option>
+            <option value="3">🌾 Bloque 3: Cereales y Harinas</option>
+            <option value="4">💧 Bloque 4: Bebidas Alcohólicas, Agua y Calorías</option>
+            <option value="5">🥛 Bloque 5: Lácteos y Leche</option>
+            <option value="6">🧪 Bloque 6: Aceites, Néctares, Viscosidad e Indicadores</option>
+          </select>
+        </div>
+
+        <button id="start-exam-btn" class="w-full py-3.5 px-6 rounded-2xl font-extrabold text-sm sm:text-base bg-indigo-600 hover:bg-indigo-700 text-white shadow-lg shadow-indigo-600/25 transition active:scale-[0.99]">
+          Comenzar Simulador →
+        </button>
+      </div>
+
+      <!-- Pantalla Activa del Examen -->
+      <div id="exam-active" class="hidden space-y-4">
+        <div class="bg-white dark:bg-navy-850 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-sm p-5 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between text-xs font-bold">
+            <span id="exam-progress-label" class="text-indigo-600 dark:text-indigo-400">Pregunta 1 de 5</span>
+            <span id="exam-score-live" class="px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300">
+              Aciertos: 0
+            </span>
+          </div>
+
+          <div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+            <div id="exam-progress-bar" class="h-full bg-indigo-600 transition-all duration-300" style="width: 20%"></div>
+          </div>
+
+          <div class="pt-1">
+            <span id="exam-q-badge" class="inline-block px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 mb-2">
+              Sector
+            </span>
+            <h3 id="exam-question-text" class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white leading-snug">
+              Texto de la pregunta
+            </h3>
+          </div>
+
+          <!-- 4 Opciones -->
+          <div id="exam-options-container" class="space-y-2.5 pt-1"></div>
+
+          <!-- Retroalimentación Inmediata -->
+          <div id="exam-feedback" class="hidden rounded-2xl p-4 text-xs sm:text-sm space-y-1.5 animate-enter">
+            <p id="exam-feedback-title" class="font-extrabold"></p>
+            <p id="exam-feedback-body" class="leading-relaxed"></p>
+            <p id="exam-feedback-trick" class="font-semibold pt-1"></p>
+          </div>
+
+          <div class="pt-2 flex justify-end">
+            <button id="exam-next-btn" class="hidden py-3 px-6 rounded-2xl font-extrabold text-sm bg-indigo-600 hover:bg-indigo-700 text-white shadow-md transition">
+              Siguiente pregunta →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pantalla de Resultados del Examen -->
+      <div id="exam-results" class="hidden space-y-4 animate-enter">
+        <div class="bg-white dark:bg-navy-850 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-sm p-6 text-center space-y-3">
+          <div id="exam-result-emoji" class="text-5xl">🎓</div>
+          <h3 id="exam-result-title" class="text-xl font-extrabold text-slate-900 dark:text-white">¡Excelente trabajo!</h3>
+          <div class="inline-flex items-baseline gap-1 px-5 py-2.5 rounded-2xl bg-indigo-50 dark:bg-indigo-950/70 border border-indigo-200 dark:border-indigo-800">
+            <span id="exam-grade" class="text-3xl font-black text-indigo-600 dark:text-indigo-400">9.5</span>
+            <span class="text-sm font-bold text-slate-500 dark:text-slate-400">/ 10</span>
+          </div>
+          <p id="exam-result-summary" class="text-sm text-slate-600 dark:text-slate-300">
+            Respondiste correctamente X de Y preguntas.
+          </p>
+          <div class="flex flex-wrap justify-center gap-3 pt-2">
+            <button id="exam-restart-btn" class="py-2.5 px-5 rounded-xl font-bold text-xs sm:text-sm bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition">
+              Hacer otro examen
+            </button>
+            <button id="exam-retry-failed-btn" class="hidden py-2.5 px-5 rounded-xl font-bold text-xs sm:text-sm bg-amber-100 hover:bg-amber-200 dark:bg-amber-950 dark:text-amber-300 text-amber-800 transition">
+              Repasar solo las falladas 🔁
+            </button>
+          </div>
+        </div>
+
+        <!-- Lista de preguntas falladas para repaso -->
+        <div id="exam-missed-list" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PESTAÑA 5: TABLA EXPRESS (NORMAS, LÍMITES E INDICADORES)   -->
+    <!-- ========================================================= -->
+    <section id="tab-tablas" class="tab-panel hidden animate-enter space-y-4">
+      <div class="bg-white dark:bg-navy-850 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-3">
+        <div>
+          <h2 class="text-base font-extrabold text-slate-900 dark:text-white">⚡ Tabla Express Pre-Examen</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">
+            Todos los números duros, normas NOM/NMX, límites y reactivos en un solo lugar para repasar en 3 minutos.
+          </p>
+        </div>
+        <div class="relative">
+          <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm">🔍</span>
+          <input
+            type="text"
+            id="tabla-search"
+            placeholder="Filtrar tablas (ej. NOM-155, Dornic, agua, nitritos, kcal, Lugol...)"
+            class="w-full pl-10 pr-4 py-2 rounded-xl text-xs sm:text-sm bg-slate-100/80 dark:bg-navy-900 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-slate-800 dark:text-slate-100"
+          />
+        </div>
+      </div>
+
+      <!-- TABLA 1: NORMAS OFICIALES -->
+      <div class="express-card bg-white dark:bg-navy-850 rounded-2xl border border-slate-200/80 dark:border-slate-800 overflow-hidden shadow-sm">
+        <div class="px-4 py-3 bg-indigo-50/80 dark:bg-indigo-950/60 border-b border-slate-200/80 dark:border-slate-800 font-extrabold text-xs sm:text-sm text-indigo-800 dark:text-indigo-300">
+          📜 Normas Oficiales Mexicanas (NOM y NMX)
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs sm:text-sm">
+            <thead class="bg-slate-50 dark:bg-navy-900/60 text-slate-500 dark:text-slate-400 uppercase text-[11px]">
+              <tr>
+                <th class="py-2.5 px-4 font-bold">Norma</th>
+                <th class="py-2.5 px-4 font-bold">¿Qué regula?</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+              <tr class="express-row"><td class="py-2.5 px-4 font-bold text-indigo-600 dark:text-indigo-400 whitespace-nowrap">NOM-051-SCFI/SSA1-2010</td><td class="py-2.5 px-4">Etiquetado general de alimentos y bebidas no alcohólicas preenvasados (sellos).</td></tr>
+              <tr class="express-row"><td class="py-2.5 px-4 font-bold text-indigo-600 dark:text-indigo-400 whitespace-nowrap">NOM-142-SSA1/SCFI-2014</td><td class="py-2.5 px-4">Clasificación y especificaciones sanitarias/comerciales de bebidas alcohólicas.</td></tr>
+              <tr class="express-row"><td class="py-2.5 px-4 font-bold text-indigo-600 dark:text-indigo-400 whitespace-nowrap">NOM-201-SSA1-2015</td><td class="py-2.5 px-4">Agua y hielo para consumo humano envasados (agua embotellada).</td></tr>
+              <tr class="express-row"><td class="py-2.5 px-4 font-bold text-indigo-600 dark:text-indigo-400 whitespace-nowrap">NOM-155-SCFI-2012</td><td class="py-2.5 px-4">Leche: denominaciones, especificaciones fisicoquímicas y métodos de prueba.</td></tr>
+              <tr class="express-row"><td class="py-2.5 px-4 font-bold text-indigo-600 dark:text-indigo-400 whitespace-nowrap">NOM-243-SSA1-2010</td><td class="py-2.5 px-4">Leche, fórmula láctea, producto lácteo combinado y derivados (sanitaria).</td></tr>
+              <tr class="express-row"><td class="py-2.5 px-4 font-bold text-indigo-600 dark:text-indigo-400 whitespace-nowrap">NOM-173-SCFI-2009</td><td class="py-2.5 px-4">Jugos, agua de coco, néctares y bebidas con fruta (denominaciones).</td></tr>
+              <tr class="express-row"><td class="py-2.5 px-4 font-bold text-indigo-600 dark:text-indigo-400 whitespace-nowrap">NMX-F de Néctares</td><td class="py-2.5 px-4">Manzana (<b>NMX-F-045</b>), Piña (<b>NMX-F-052</b>), Guayaba (<b>NMX-F-058</b>), Durazno (<b>NMX-F-062</b>), Papaya (<b>NMX-F-074</b>).</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TABLA 2: PARÁMETROS Y LÍMITES DE LA LECHE (PREGUNTA 35) -->
+      <div class="express-card bg-white dark:bg-navy-850 rounded-2xl border border-slate-200/80 dark:border-slate-800 overflow-hidden shadow-sm">
+        <div class="px-4 py-3 bg-emerald-50/80 dark:bg-emerald-950/50 border-b border-slate-200/80 dark:border-slate-800 font-extrabold text-xs sm:text-sm text-emerald-800 dark:text-emerald-300">
+          🥛 Parámetros, Límites y Desviaciones en Leche (Pregunta 35)
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs sm:text-sm">
+            <thead class="bg-slate-50 dark:bg-navy-900/60 text-slate-500 dark:text-slate-400 uppercase text-[11px]">
+              <tr>
+                <th class="py-2.5 px-3 font-bold">Parámetro</th>
+                <th class="py-2.5 px-3 font-bold">Límite Normal</th>
+                <th class="py-2.5 px-3 font-bold">¿Qué indica su desviación?</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+              <tr class="express-row"><td class="py-2.5 px-3 font-bold">Frescura (Alcohol)</td><td class="py-2.5 px-3 font-semibold text-emerald-600 dark:text-emerald-400">Negativa (sin coágulos)</td><td class="py-2.5 px-3">Positiva = leche ácida, inestabilidad térmica o calostro.</td></tr>
+              <tr class="express-row"><td class="py-2.5 px-3 font-bold">Acidez titulable</td><td class="py-2.5 px-3 font-semibold text-emerald-600 dark:text-emerald-400">13 a 17 °D (0.13-0.17%)</td><td class="py-2.5 px-3"><b>Alta:</b> fermentación bacteriana. <b>Baja:</b> mastitis, aguado o neutralizantes.</td></tr>
+              <tr class="express-row"><td class="py-2.5 px-3 font-bold">pH</td><td class="py-2.5 px-3 font-semibold text-emerald-600 dark:text-emerald-400">6.5 a 6.7</td><td class="py-2.5 px-3"><b>Bajo:</b> acidificación. <b>Alto:</b> mastitis o adición de neutralizantes.</td></tr>
+              <tr class="express-row"><td class="py-2.5 px-3 font-bold">Densidad</td><td class="py-2.5 px-3 font-semibold text-emerald-600 dark:text-emerald-400">1.029–1.033 g/mL (29–33 °Q)</td><td class="py-2.5 px-3"><b>Baja:</b> adulterada con agua. <b>Alta:</b> descremada (le quitaron grasa).</td></tr>
+              <tr class="express-row"><td class="py-2.5 px-3 font-bold">Cloruros</td><td class="py-2.5 px-3 font-semibold text-emerald-600 dark:text-emerald-400">0.08% a 0.12%</td><td class="py-2.5 px-3"><b>Altos:</b> mastitis o leche de calostro / final de lactancia.</td></tr>
+              <tr class="express-row"><td class="py-2.5 px-3 font-bold">Reductasa</td><td class="py-2.5 px-3 font-semibold text-emerald-600 dark:text-emerald-400">&gt; 2 a 4 horas</td><td class="py-2.5 px-3"><b>Tiempo corto (&lt; 2 h):</b> alta carga microbiana / mala higiene.</td></tr>
+              <tr class="express-row"><td class="py-2.5 px-3 font-bold">Crioscopía</td><td class="py-2.5 px-3 font-semibold text-emerald-600 dark:text-emerald-400">-0.530 a -0.550 °H</td><td class="py-2.5 px-3"><b>Cercana a 0 °H:</b> adulteración con agua (se congela más rápido).</td></tr>
+              <tr class="express-row"><td class="py-2.5 px-3 font-bold">Lactosa</td><td class="py-2.5 px-3 font-semibold text-emerald-600 dark:text-emerald-400">4.3% a 5.0%</td><td class="py-2.5 px-3"><b>Baja:</b> aguado, mastitis o consumo por bacterias (fermentación).</td></tr>
+              <tr class="express-row"><td class="py-2.5 px-3 font-bold">Proteína</td><td class="py-2.5 px-3 font-semibold text-emerald-600 dark:text-emerald-400">Mín. 3.0% (30 g/L)</td><td class="py-2.5 px-3"><b>Baja:</b> aguado o mala alimentación del ganado.</td></tr>
+              <tr class="express-row"><td class="py-2.5 px-3 font-bold">Grasas</td><td class="py-2.5 px-3 font-semibold text-emerald-600 dark:text-emerald-400">Mín. 3.0% (leche entera)</td><td class="py-2.5 px-3"><b>Baja:</b> descremado parcial o adulteración con agua.</td></tr>
+              <tr class="express-row"><td class="py-2.5 px-3 font-bold">Sólidos totales</td><td class="py-2.5 px-3 font-semibold text-emerald-600 dark:text-emerald-400">11.5% a 12.5%</td><td class="py-2.5 px-3"><b>Bajos:</b> aguado o descremado.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TABLA 3: AGUA EMBOTELLADA, CÁRNICOS, HARINAS Y CALORÍAS -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Agua Embotellada -->
+        <div class="express-card bg-white dark:bg-navy-850 rounded-2xl border border-slate-200/80 dark:border-slate-800 overflow-hidden shadow-sm">
+          <div class="px-4 py-3 bg-sky-50/80 dark:bg-sky-950/50 border-b border-slate-200/80 dark:border-slate-800 font-extrabold text-xs sm:text-sm text-sky-800 dark:text-sky-300">
+            💧 Límites Agua Embotellada (NOM-201)
+          </div>
+          <table class="w-full text-left text-xs">
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+              <tr class="express-row"><td class="py-2 px-4 font-bold">Dureza total</td><td class="py-2 px-4 font-semibold text-sky-600 dark:text-sky-400">Máx. 200 mg/L</td></tr>
+              <tr class="express-row"><td class="py-2 px-4 font-bold">Alcalinidad</td><td class="py-2 px-4 font-semibold text-sky-600 dark:text-sky-400">Máx. 300 mg/L</td></tr>
+              <tr class="express-row"><td class="py-2 px-4 font-bold">pH</td><td class="py-2 px-4 font-semibold text-sky-600 dark:text-sky-400">6.5 a 8.5</td></tr>
+              <tr class="express-row"><td class="py-2 px-4 font-bold">Cloro libre</td><td class="py-2 px-4 font-semibold text-sky-600 dark:text-sky-400">Máx. 0.1 mg/L</td></tr>
+              <tr class="express-row"><td class="py-2 px-4 font-bold">Cloro total</td><td class="py-2 px-4 font-semibold text-sky-600 dark:text-sky-400">Máx. 0.1 mg/L</td></tr>
+              <tr class="express-row"><td class="py-2 px-4 font-bold">Ozono</td><td class="py-2 px-4 font-semibold text-sky-600 dark:text-sky-400">Máx. 0.1 a 0.4 mg/L</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Aporte Calórico -->
+        <div class="express-card bg-white dark:bg-navy-850 rounded-2xl border border-slate-200/80 dark:border-slate-800 overflow-hidden shadow-sm">
+          <div class="px-4 py-3 bg-amber-50/80 dark:bg-amber-950/50 border-b border-slate-200/80 dark:border-slate-800 font-extrabold text-xs sm:text-sm text-amber-800 dark:text-amber-300">
+            🔥 Aporte Calórico por Biomolécula
+          </div>
+          <table class="w-full text-left text-xs">
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+              <tr class="express-row"><td class="py-2 px-4 font-bold">Proteínas</td><td class="py-2 px-4 font-extrabold text-amber-600 dark:text-amber-400">4 kcal/g</td></tr>
+              <tr class="express-row"><td class="py-2 px-4 font-bold">Vitaminas</td><td class="py-2 px-4 font-extrabold text-emerald-600 dark:text-emerald-400">0 kcal/g (no aportan energía)</td></tr>
+              <tr class="express-row"><td class="py-2 px-4 font-bold">Grasas (Lípidos)</td><td class="py-2 px-4 font-extrabold text-rose-600 dark:text-rose-400">9 kcal/g</td></tr>
+              <tr class="express-row"><td class="py-2 px-4 font-bold">Azúcares (Carbohidratos)</td><td class="py-2 px-4 font-extrabold text-amber-600 dark:text-amber-400">4 kcal/g</td></tr>
+              <tr class="express-row"><td class="py-2 px-4 font-bold">Alcohol (Etanol)</td><td class="py-2 px-4 font-extrabold text-purple-600 dark:text-purple-400">7 kcal/g</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TABLA 4: CÁRNICOS, HARINAS Y BEBIDAS ALCOHÓLICAS -->
+      <div class="express-card bg-white dark:bg-navy-850 rounded-2xl border border-slate-200/80 dark:border-slate-800 overflow-hidden shadow-sm">
+        <div class="px-4 py-3 bg-rose-50/80 dark:bg-rose-950/50 border-b border-slate-200/80 dark:border-slate-800 font-extrabold text-xs sm:text-sm text-rose-800 dark:text-rose-300">
+          🥩🌾🍷 Cárnicos, Harinas, Congelados y Alcohol
+        </div>
+        <table class="w-full text-left text-xs sm:text-sm">
+          <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+            <tr class="express-row"><td class="py-2.5 px-4 font-bold">Producto congelado</td><td class="py-2.5 px-4">Temperatura máxima: <b>-18 °C</b>.</td></tr>
+            <tr class="express-row"><td class="py-2.5 px-4 font-bold">Fosfatos en cárnicos</td><td class="py-2.5 px-4">Máx. <b>0.5%</b> (5,000 mg/kg como P₂O₅) → exceso daña riñones y desmineraliza huesos.</td></tr>
+            <tr class="express-row"><td class="py-2.5 px-4 font-bold">Nitritos/Nitratos cárnicos</td><td class="py-2.5 px-4">Máx. <b>156 mg/kg (ppm)</b> → exceso forma nitrosaminas (cáncer) y metahemoglobinemia.</td></tr>
+            <tr class="express-row"><td class="py-2.5 px-4 font-bold">Harina fuerte vs. débil</td><td class="py-2.5 px-4">Fuerte (pan): <b>≥ 11–13%</b> proteína | Débil (galletas): <b>≤ 9–10%</b> proteína.</td></tr>
+            <tr class="express-row"><td class="py-2.5 px-4 font-bold">Bebidas alcohólicas</td><td class="py-2.5 px-4">Bajo: <b>2.0–6.0%</b> | Medio: <b>6.1–20.0%</b> | Alto: <b>20.1–55.0%</b> Alc. Vol.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- TABLA 5: INDICADORES QUÍMICOS (PREGUNTA 44) -->
+      <div class="express-card bg-white dark:bg-navy-850 rounded-2xl border border-slate-200/80 dark:border-slate-800 overflow-hidden shadow-sm">
+        <div class="px-4 py-3 bg-purple-50/80 dark:bg-purple-950/50 border-b border-slate-200/80 dark:border-slate-800 font-extrabold text-xs sm:text-sm text-purple-800 dark:text-purple-300">
+          🧪 Indicadores Químicos por Determinación (Pregunta 44)
+        </div>
+        <table class="w-full text-left text-xs sm:text-sm">
+          <thead class="bg-slate-50 dark:bg-navy-900/60 text-slate-500 dark:text-slate-400 uppercase text-[11px]">
+            <tr>
+              <th class="py-2.5 px-4 font-bold">Determinación</th>
+              <th class="py-2.5 px-4 font-bold">Indicador utilizado</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+            <tr class="express-row"><td class="py-2.5 px-4 font-bold">a) Azúcares reductores (Fehling)</td><td class="py-2.5 px-4 font-bold text-purple-600 dark:text-purple-400">Azul de metileno</td></tr>
+            <tr class="express-row"><td class="py-2.5 px-4 font-bold">b) Acidez titulable</td><td class="py-2.5 px-4 font-bold text-purple-600 dark:text-purple-400">Fenolftaleína (vira a rosa pálido)</td></tr>
+            <tr class="express-row"><td class="py-2.5 px-4 font-bold">c) Cloruros (Método de Mohr)</td><td class="py-2.5 px-4 font-bold text-purple-600 dark:text-purple-400">Cromato de potasio (K₂CrO₄)</td></tr>
+            <tr class="express-row"><td class="py-2.5 px-4 font-bold">d) Reductasa (en leche)</td><td class="py-2.5 px-4 font-bold text-purple-600 dark:text-purple-400">Azul de metileno</td></tr>
+            <tr class="express-row"><td class="py-2.5 px-4 font-bold">e) Almidón</td><td class="py-2.5 px-4 font-bold text-purple-600 dark:text-purple-400">Lugol (yodo-yoduro de potasio, vira a azul-violeta)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="max-w-4xl w-full mx-auto px-4 py-6 text-center text-xs text-slate-400 dark:text-slate-500">
+    Hecho con mucho cariño para que la rompas en tu examen de Análisis de Alimentos 💜🧪
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- JAVASCRIPT AUTOCONTENIDO (DATASET 44 PREGUNTAS + LÓGICA)  -->
+  <!-- ========================================================= -->
+  <script>
+    /**
+     * BASE DE CONOCIMIENTO COMPLETA: LAS 44 PREGUNTAS DEL CUESTIONARIO
+     * Unidad III: Análisis Fisicoquímicos • Análisis de Alimentos
+     */
+    const QUESTIONS_DATA = [
+      // --- BLOQUE 1: GENERALIDADES Y FRUTAS (1-8) ---
+      {
+        id: 1,
+        bloque: 1,
+        sector: "Generalidades y Frutas",
+        emoji: "🍎",
+        q: "¿Cuál es la norma que rige el etiquetado de alimentos y bebidas no alcohólicas?",
+        a: "La NOM-051-SCFI/SSA1-2010 (y su modificación vigente de sellos octagonales de advertencia y leyendas precautorias).",
+        shortA: "NOM-051-SCFI/SSA1-2010",
+        trick: "NOM-051 = La '51' es la primera que ves en la tienda al agarrar cualquier producto con sellos."
+      },
+      {
+        id: 2,
+        bloque: 1,
+        sector: "Generalidades y Frutas",
+        emoji: "🍎",
+        q: "Menciona al menos 7 sectores alimentarios en donde se lleva a cabo el Análisis de Alimentos.",
+        a: "1) Lácteos, 2) Cárnicos, 3) Cereales y panificación, 4) Frutas y hortalizas, 5) Bebidas alcohólicas y no alcohólicas, 6) Aceites y grasas, 7) Aguas envasadas y 8) Confitería.",
+        shortA: "Lácteos, cárnicos, cereales, frutas/hortalizas, bebidas, aceites/grasas y aguas envasadas.",
+        trick: "Piensa en los pasillos del súper: leche, carne, pan, fruta, refrescos/vinos, aceite y agua."
+      },
+      {
+        id: 3,
+        bloque: 1,
+        sector: "Generalidades y Frutas",
+        emoji: "🍎",
+        q: "¿Qué pruebas de calidad se realizan a las frutas durante la recepción?",
+        a: "Pruebas físicas (peso, calibre/tamaño, color, firmeza/textura, defectos visuales) y pruebas fisicoquímicas (sólidos solubles en °Brix, pH, acidez titulable e índice de madurez °Brix/acidez).",
+        shortA: "Físicas (peso, tamaño, color, firmeza) y fisicoquímicas (°Brix, pH, acidez titulable e índice de madurez).",
+        trick: "Brix = Dulzura; Acidez = Qué tan agria; la división de ambos te dice si ya está madura."
+      },
+      {
+        id: 4,
+        bloque: 1,
+        sector: "Generalidades y Frutas",
+        emoji: "🍎",
+        q: "¿En qué etapas del procesamiento de alimentos se aplican pruebas fisicoquímicas?",
+        a: "En 4 etapas clave: 1) Recepción de materia prima, 2) Control en proceso (línea de producción), 3) Producto terminado y 4) Almacenamiento / vida de anaquel.",
+        shortA: "Recepción de materia prima, control en proceso/línea, producto terminado y almacenamiento.",
+        trick: "Antes, durante, al salir y guardada: cubre toda la vida del alimento en la planta."
+      },
+      {
+        id: 5,
+        bloque: 1,
+        sector: "Generalidades y Frutas",
+        emoji: "🍎",
+        q: "¿Cuál es la temperatura máxima para un producto congelado?",
+        a: "-18 °C (o temperaturas inferiores a -18 °C).",
+        shortA: "-18 °C",
+        trick: "A los 18 ya eres mayor de edad, y a -18 °C el alimento ya está legalmente congelado."
+      },
+      {
+        id: 6,
+        bloque: 1,
+        sector: "Generalidades y Frutas",
+        emoji: "🍎",
+        q: "¿Qué es el porcentaje de exudación y para qué nos sirve en frutas congeladas?",
+        a: "Es el porcentaje de jugo o líquido celular que pierde la fruta al descongelarse. Sirve para evaluar el daño celular causado por cristales de hielo grandes (a mayor exudación, peor calidad de congelación).",
+        shortA: "Porcentaje de líquido perdido al descongelar; mide el daño celular por cristales de hielo.",
+        trick: "Exudar = 'Sudar' jugo al descongelarse. Si suda mucho, los cristales de hielo rompieron sus células."
+      },
+      {
+        id: 7,
+        bloque: 1,
+        sector: "Generalidades y Frutas",
+        emoji: "🍎",
+        q: "¿En qué consiste la determinación de azúcares por el método de Fehling?",
+        a: "Es una titulación redox en caliente donde los azúcares reductores reducen el ion cúprico azul (Cu²⁺) del licor de Fehling A y B hasta formar un precipitado rojo ladrillo de óxido cuproso (Cu₂O).",
+        shortA: "Titulación redox en caliente donde azúcares reductores pasan el cobre azul (Cu²⁺) a rojo ladrillo (Cu₂O).",
+        trick: "FEhling = FUEGO (se hace en caliente) y vira de azul a rojo ladrillo."
+      },
+      {
+        id: 8,
+        bloque: 1,
+        sector: "Generalidades y Frutas",
+        emoji: "🍎",
+        q: "¿Qué es un azúcar reductor y qué relación tiene con la reacción de Maillard y la fermentación?",
+        a: "Es un azúcar con grupo carbonilo libre (ej. glucosa, fructosa, lactosa). En Maillard reacciona con aminoácidos/proteínas al calentarse dando color dorado y aroma; en la fermentación es el alimento directo de levaduras/bacterias para producir alcohol o ácidos.",
+        shortA: "Azúcar con grupo carbonilo libre; en Maillard dora con proteínas al calentar, y en fermentación alimenta levaduras.",
+        trick: "Maillard = el dorado rico del pan/carne tostada; Fermentación = gasolina directa para las levaduras."
+      },
+
+      // --- BLOQUE 2: PRODUCTOS CÁRNICOS (9-14) ---
+      {
+        id: 9,
+        bloque: 2,
+        sector: "Productos Cárnicos",
+        emoji: "🥩",
+        q: "¿Cuáles tipos de productos cárnicos existen?",
+        a: "Frescos (hamburguesa, carne molida), crudos curados/madurados (chorizo, salami), cocidos/escaldados (jamón, salchicha, mortadela), ahumados, enlatados y deshidratados/salados (cecina, machaca).",
+        shortA: "Frescos, crudos curados/madurados, cocidos/escaldados, ahumados, enlatados y deshidratados.",
+        trick: "Clasifícalos por cómo se preparan: crudos, curados, cocidos, ahumados, enlatados o secos."
+      },
+      {
+        id: 10,
+        bloque: 2,
+        sector: "Productos Cárnicos",
+        emoji: "🥩",
+        q: "¿Cuál es la composición proximal de la carne, de manera general?",
+        a: "Agua (~70–75%), proteínas (~18–22%), grasas/lípidos (~3–10%), minerales/cenizas (~1%) y carbohidratos (<1%).",
+        shortA: "Agua (~70-75%), proteínas (~18-22%), grasas (~3-10%), minerales (~1%) y carbohidratos (<1%).",
+        trick: "Tres cuartos de la carne son pura agua (75%) y casi un quinto es proteína (20%)."
+      },
+      {
+        id: 11,
+        bloque: 2,
+        sector: "Productos Cárnicos",
+        emoji: "🥩",
+        q: "¿Qué pruebas fisicoquímicas se aplican a carne fresca?",
+        a: "pH, Capacidad de Retención de Agua (CRA), humedad, proteínas, grasa, color, textura y bases nitrogenadas volátiles totales (BNVT).",
+        shortA: "pH, Capacidad de Retención de Agua (CRA), humedad, proteínas, grasa, color, textura y bases nitrogenadas.",
+        trick: "Lo básico de frescura (pH y bases nitrogenadas), jugosidad (CRA) y composición (agua, proteína, grasa)."
+      },
+      {
+        id: 12,
+        bloque: 2,
+        sector: "Productos Cárnicos",
+        emoji: "🥩",
+        q: "¿Para qué se determinan bases nitrogenadas a la carne?",
+        a: "Para evaluar el grado de frescura o deterioro/descomposición, ya que las bacterias degradan proteínas y aminoácidos liberando amoniaco y aminas volátiles.",
+        shortA: "Para medir el grado de frescura o descomposición bacteriana de las proteínas.",
+        trick: "Bases nitrogenadas altas = bacterias comiéndose la proteína = carne echándose a perder."
+      },
+      {
+        id: 13,
+        bloque: 2,
+        sector: "Productos Cárnicos",
+        emoji: "🥩",
+        q: "¿Qué es la Capacidad de Retención del Agua (CRA) y qué relación tiene con la elaboración de embutidos?",
+        a: "Es la capacidad de la carne para retener su propia agua o agua añadida ante corte, presión o calor. En embutidos es esencial para formar una emulsión cárnica estable con la grasa, evitar mermas de peso y dar jugosidad y firmeza.",
+        shortA: "Capacidad de retener agua ante fuerza/calor; en embutidos estabiliza la emulsión con grasa y da jugosidad.",
+        trick: "Sin buena CRA, la salchicha o el jamón 'sueltan el agua' y quedan secos y encogidos."
+      },
+      {
+        id: 14,
+        bloque: 2,
+        sector: "Productos Cárnicos",
+        emoji: "🥩",
+        q: "¿Cuáles son los límites máximos de fosfatos y nitritos y nitratos permitidos en cárnicos? ¿Qué efectos tienen sobre la salud su consumo excesivo?",
+        a: "• Fosfatos: máx. 0.5% (5,000 mg/kg como P₂O₅); en exceso provocan desmineralización ósea (osteoporosis) y daño renal.\n• Nitritos/nitratos: máx. 156 mg/kg (ppm); en exceso forman nitrosaminas (cancerígenas) y causan metahemoglobinemia (impide transporte de oxígeno en sangre).",
+        shortA: "Fosfatos: máx. 0.5% (daño renal/óseo). Nitritos/nitratos: máx. 156 ppm (nitrosaminas cancerígenas y metahemoglobinemia).",
+        trick: "0.5% Fosfatos (huesos/riñón) y 156 ppm Nitritos (cáncer y falta de oxígeno en sangre)."
+      },
+
+      // --- BLOQUE 3: CEREALES Y HARINAS (15-21) ---
+      {
+        id: 15,
+        bloque: 3,
+        sector: "Cereales y Harinas",
+        emoji: "🌾",
+        q: "¿Cómo se componen los cereales y qué constituyente se encuentra en cada una de sus partes?",
+        a: "1) Pericarpio o Salvado (capa externa): fibra insoluble, minerales y vitaminas B.\n2) Endospermo (parte mayoritaria): almidón y proteínas formadoras de gluten.\n3) Germen (embrión): lípidos (aceites), vitaminas E y B, y proteínas.",
+        shortA: "Pericarpio/Salvado (fibra y minerales), Endospermo (almidón y gluten), Germen (aceites y vitamina E).",
+        trick: "Salvado = Fibra externa; Endospermo = Harina blanca (almidón); Germen = Aceite y vida."
+      },
+      {
+        id: 16,
+        bloque: 3,
+        sector: "Cereales y Harinas",
+        emoji: "🌾",
+        q: "¿Cómo se llama la proteína característica de los siguientes cereales? a) Trigo, b) Maíz, c) Arroz.",
+        a: "a) Trigo: Gluten (gliadina y glutenina)\nb) Maíz: Zeína\nc) Arroz: Oricenina",
+        shortA: "a) Trigo: Gluten (gliadina y glutenina) | b) Maíz: Zeína | c) Arroz: Oricenina.",
+        trick: "MaíZ = Zeína (ambas con Z); Arroz = Oricenina (del nombre científico Oryza sativa)."
+      },
+      {
+        id: 17,
+        bloque: 3,
+        sector: "Cereales y Harinas",
+        emoji: "🌾",
+        q: "¿Qué pruebas específicas se efectúan a las harinas?",
+        a: "Humedad, cenizas (grado de extracción), proteínas (gluten húmedo y seco), acidez grasa, Falling Number (actividad enzimática alfa-amilasa), blancura y pruebas reológicas/mecánicas.",
+        shortA: "Humedad, cenizas, gluten húmedo/seco, acidez grasa, Falling Number, blancura y pruebas reológicas.",
+        trick: "Falling Number mide si el grano germinó antes de tiempo; gluten mide la fuerza para hacer pan."
+      },
+      {
+        id: 18,
+        bloque: 3,
+        sector: "Cereales y Harinas",
+        emoji: "🌾",
+        q: "¿Qué valores de proteínas caracterizan a una harina fuerte de una harina débil?",
+        a: "• Harina fuerte (para panificación): ≥ 11% a 13% de proteína.\n• Harina débil (para galletas y repostería): ≤ 9% a 10% de proteína.",
+        shortA: "Harina fuerte (pan): ≥ 11–13% proteína | Harina débil (galletas/pasteles): ≤ 9–10% proteína.",
+        trick: "Para levantar un pan pesado necesitas una harina 'fuerte' con más proteína (11-13%)."
+      },
+      {
+        id: 19,
+        bloque: 3,
+        sector: "Cereales y Harinas",
+        emoji: "🌾",
+        q: "¿Qué pruebas mecánicas se aplican a las harinas y para qué sirven cada una de ellas (¿Qué determinan?)?",
+        a: "• Farinógrafo: absorción de agua, tiempo de desarrollo y estabilidad al amasado.\n• Alveógrafo: tenacidad (P), extensibilidad (L) y fuerza panadera (W).\n• Extensógrafo: resistencia al estiramiento durante el reposo.\n• Amilógrafo: viscosidad durante el calentamiento (gelatinización del almidón).",
+        shortA: "Farinógrafo (absorción agua/amasado), Alveógrafo (fuerza W, P/L), Extensógrafo (estiramiento) y Amilógrafo (viscosidad al calentar).",
+        trick: "Alveógrafo infla una burbuja (alvéolo); Amilógrafo lleva 'Amilo' de almidón al calentarse."
+      },
+      {
+        id: 20,
+        bloque: 3,
+        sector: "Cereales y Harinas",
+        emoji: "🌾",
+        q: "¿Qué son los grados Brabender y cuáles son sus unidades?",
+        a: "Es una escala arbitraria de consistencia o resistencia (torque) que opone una masa durante el amasado o calentamiento; se expresa en Unidades Brabender (UB), siendo 500 UB la consistencia estándar.",
+        shortA: "Escala de consistencia/torque de una masa; se mide en Unidades Brabender (UB), estándar = 500 UB.",
+        trick: "BRAbender = Fuerza de BRAzo que necesita la máquina para amasar (estándar 500 UB)."
+      },
+      {
+        id: 21,
+        bloque: 3,
+        sector: "Cereales y Harinas",
+        emoji: "🌾",
+        q: "¿Qué importancia tiene el porcentaje de almidón en una harina?",
+        a: "Constituye ~70–75% de la harina; absorbe agua, gelatiniza en el horno dando estructura a la miga y aporta azúcares fermentables para que la levadura genere gas (CO₂) y volumen.",
+        shortA: "Es ~70-75% de la harina; gelatiniza dando estructura a la miga y da azúcares para que la levadura infle el pan.",
+        trick: "El gluten es la red elástica, pero el almidón es el 'ladrillo' que sostiene la miga al hornear."
+      },
+
+      // --- BLOQUE 4: BEBIDAS ALCOHÓLICAS, AGUA Y CALORÍAS (22-27) ---
+      {
+        id: 22,
+        bloque: 4,
+        sector: "Bebidas, Agua y Calorías",
+        emoji: "💧",
+        q: "¿Cuál es la norma que establece la clasificación y especificaciones para las bebidas alcohólicas?",
+        a: "La NOM-142-SSA1/SCFI-2014.",
+        shortA: "NOM-142-SSA1/SCFI-2014",
+        trick: "NOM-142 = Para mayores de edad; regula alcoholes, etiquetas sanitarias y límites de metanol."
+      },
+      {
+        id: 23,
+        bloque: 4,
+        sector: "Bebidas, Agua y Calorías",
+        emoji: "💧",
+        q: "¿Cómo se clasifican las bebidas alcohólicas de acuerdo a su contenido de alcohol?",
+        a: "• Contenido alcohólico bajo: 2.0% a 6.0% Alc. Vol. (ej. cervezas).\n• Contenido alcohólico medio: 6.1% a 20.0% Alc. Vol. (ej. vinos, licores suaves).\n• Contenido alcohólico alto: 20.1% a 55.0% Alc. Vol. (ej. tequila, ron, whisky).",
+        shortA: "Bajo: 2.0–6.0% | Medio: 6.1–20.0% | Alto: 20.1–55.0% Alc. Vol.",
+        trick: "Cortes fáciles: 6 y 20 (2 a 6 bajo, 6 a 20 medio, 20 a 55 alto)."
+      },
+      {
+        id: 24,
+        bloque: 4,
+        sector: "Bebidas, Agua y Calorías",
+        emoji: "💧",
+        q: "¿Qué es el metanol y porqué su contenido debe ser muy restringido en bebidas alcohólicas?",
+        a: "Es un alcohol tóxico formado por la hidrólisis/fermentación de pectinas. En el hígado se metaboliza a formaldehído y ácido fórmico, provocando acidosis metabólica severa, daño al nervio óptico (ceguera irreversible) y la muerte.",
+        shortA: "Alcohol tóxico que en el cuerpo forma formaldehído y ácido fórmico, causando ceguera irreversible y muerte.",
+        trick: "Etanol = el bueno de la fiesta; Metanol = 'Mata', deja ciego al dañar el nervio óptico."
+      },
+      {
+        id: 25,
+        bloque: 4,
+        sector: "Bebidas, Agua y Calorías",
+        emoji: "💧",
+        q: "¿Qué pruebas fisicoquímicas se efectúan al agua potable y al agua embotellada?",
+        a: "pH, turbidez, color, dureza total, alcalinidad, sólidos disueltos totales (SDT), cloruros, cloro residual libre, cloro total y ozono.",
+        shortA: "pH, turbidez, color, dureza, alcalinidad, sólidos disueltos (SDT), cloruros, cloro libre/total y ozono.",
+        trick: "Se revisa apariencia (color/turbidez), minerales (dureza/alcalinidad/SDT) y desinfectantes (cloro/ozono)."
+      },
+      {
+        id: 26,
+        bloque: 4,
+        sector: "Bebidas, Agua y Calorías",
+        emoji: "💧",
+        q: "¿Cuáles son los límites para los siguientes parámetros en agua embotellada? a) Dureza, b) Alcalinidad, c) pH, d) Cloro libre, e) Cloro total, f) Ozono.",
+        a: "Según la NOM-201-SSA1:\na) Dureza: máx. 200 mg/L\nb) Alcalinidad: máx. 300 mg/L\nc) pH: 6.5 a 8.5\nd) Cloro libre: máx. 0.1 mg/L\ne) Cloro total: máx. 0.1 mg/L\nf) Ozono: máx. 0.1 a 0.4 mg/L",
+        shortA: "Dureza ≤200 | Alcalinidad ≤300 | pH 6.5–8.5 | Cloro libre ≤0.1 | Cloro total ≤0.1 | Ozono 0.1–0.4 mg/L.",
+        trick: "Dureza 200, Alcalinidad 300 (van de 100 en 100), y los cloros en agua embotellada casi cero (0.1)."
+      },
+      {
+        id: 27,
+        bloque: 4,
+        sector: "Bebidas, Agua y Calorías",
+        emoji: "💧",
+        q: "¿Cuál es el aporte calórico de las siguientes biomoléculas? a) Proteínas, b) Vitaminas, c) Grasas, d) Azúcares, e) Alcohol.",
+        a: "a) Proteínas: 4 kcal/g\nb) Vitaminas: 0 kcal/g\nc) Grasas: 9 kcal/g\nd) Azúcares (carbohidratos): 4 kcal/g\ne) Alcohol: 7 kcal/g",
+        shortA: "Proteínas: 4 | Vitaminas: 0 | Grasas: 9 | Azúcares: 4 | Alcohol: 7 kcal/g.",
+        trick: "4-0-9-4-7: Proteínas y azúcares dan 4, vitaminas 0, alcohol 7 y grasas son las más pesadas con 9."
+      },
+
+      // --- BLOQUE 5: LÁCTEOS Y LECHE (28-35) ---
+      {
+        id: 28,
+        bloque: 5,
+        sector: "Lácteos y Leche",
+        emoji: "🥛",
+        q: "¿Cuál es la composición general de la leche?",
+        a: "Agua (~87–88%), lactosa (~4.8%), grasa (~3.5–4.0%), proteínas (~3.2–3.5%, principalmente caseína) y minerales/cenizas (~0.7%).",
+        shortA: "Agua (~87-88%), lactosa (~4.8%), grasa (~3.5-4.0%), proteínas (~3.2-3.5%, caseína) y minerales (~0.7%).",
+        trick: "Casi 88% agua; el 12% restante son los sólidos totales (lactosa, grasa, proteína y minerales)."
+      },
+      {
+        id: 29,
+        bloque: 5,
+        sector: "Lácteos y Leche",
+        emoji: "🥛",
+        q: "¿Qué pruebas específicas se efectúan a la leche bronca?",
+        a: "Prueba de alcohol (estabilidad térmica), acidez titulable (°D), densidad (°Q), reductasa (azul de metileno), crioscopía (°H), detección de antibióticos, grasa (Gerber) y sólidos totales.",
+        shortA: "Alcohol, acidez (°D), densidad (°Q), reductasa, crioscopía (°H), antibióticos, grasa (Gerber) y sólidos totales.",
+        trick: "En leche bronca revisas 3 cosas: que no esté agria (alcohol/°D), que no tenga agua (°Q/°H) y que no traiga antibióticos."
+      },
+      {
+        id: 30,
+        bloque: 5,
+        sector: "Lácteos y Leche",
+        emoji: "🥛",
+        q: "¿Qué norma nos indica las especificaciones de la leche?",
+        a: "NOM-155-SCFI-2012 (denominaciones y especificaciones fisicoquímicas) y NOM-243-SSA1-2010 (especificaciones sanitarias).",
+        shortA: "NOM-155-SCFI-2012 (fisicoquímica) y NOM-243-SSA1-2010 (sanitaria).",
+        trick: "NOM-155 = La norma estrella de la leche en México."
+      },
+      {
+        id: 31,
+        bloque: 5,
+        sector: "Lácteos y Leche",
+        emoji: "🥛",
+        q: "¿Por qué una leche con presencia de antibiótico no es viable para elaborar yogurt ni queso?",
+        a: "Porque los residuos de antibióticos inhiben o matan a las bacterias ácido-lácticas (cultivos iniciadores), impidiendo que fermenten la lactosa, produzcan ácido láctico y coagulen la leche.",
+        shortA: "Porque los antibióticos matan o inhiben a las bacterias ácido-lácticas que fermentan y cuajan la leche.",
+        trick: "El antibiótico mata bacterias, y el yogurt/queso necesitan bacterias buenas vivas para fermentar."
+      },
+      {
+        id: 32,
+        bloque: 5,
+        sector: "Lácteos y Leche",
+        emoji: "🥛",
+        q: "¿Qué son los grados Quevenne?",
+        a: "Son las milésimas de la densidad de la leche por encima de 1.000 medidas a 15 °C (por ejemplo, una densidad de 1.032 g/mL equivale a 32 °Q).",
+        shortA: "Milésimas de densidad arriba de 1.000 a 15 °C (ej. 1.032 g/mL = 32 °Q).",
+        trick: "QUEvenne = ¿QUÉ tan pesada/densa viene la leche? Solo quítale el '1.0' a la densidad."
+      },
+      {
+        id: 33,
+        bloque: 5,
+        sector: "Lácteos y Leche",
+        emoji: "🥛",
+        q: "¿Qué son los grados Dornic?",
+        a: "Es la escala de acidez titulable de la leche donde 1 °D equivale a gastar 0.1 mL de NaOH 0.1 N para titular 10 mL de leche (equivale a 0.01% de ácido láctico).",
+        shortA: "Escala de acidez titulable de la leche; 1 °D = 0.1 mL de NaOH 0.1 N en 10 mL de leche (0.01% ác. láctico).",
+        trick: "Dornic = Leche Dañada/agria si pasa de 17 °D (rango normal: 13 a 17 °D)."
+      },
+      {
+        id: 34,
+        bloque: 5,
+        sector: "Lácteos y Leche",
+        emoji: "🥛",
+        q: "¿Qué son los grados Horvet?",
+        a: "Es la escala crioscópica que mide el punto de congelación de la leche (normal entre -0.530 y -0.550 °H) para detectar si fue adulterada con agua.",
+        shortA: "Escala del punto de congelación de la leche (normal -0.530 a -0.550 °H) para detectar aguado.",
+        trick: "Horvet = Hielo (crioscopía). Si le echan agua, se congela más cerca de 0 °C."
+      },
+      {
+        id: 35,
+        bloque: 5,
+        sector: "Lácteos y Leche",
+        emoji: "🥛",
+        q: "¿Qué límites existen para los parámetros en leche y qué representan sus desviaciones? (Frescura, Acidez, pH, Densidad, Cloruros, Reductasa, Crioscopía, Lactosa, Proteína, Grasas, Sólidos totales)",
+        a: "• Frescura (alcohol): Negativa (sin coágulos); positiva = ácida/calostro.\n• Acidez: 13–17 °D; alta = agria, baja = mastitis/aguado.\n• pH: 6.5–6.7; bajo = ácida, alto = mastitis/neutralizantes.\n• Densidad: 1.029–1.033 (29–33 °Q); baja = aguada, alta = descremada.\n• Cloruros: 0.08–0.12%; altos = mastitis/calostro.\n• Reductasa: >2–4 h; corta (<2 h) = muchas bacterias.\n• Crioscopía: -0.530 a -0.550 °H; cerca de 0 = aguada.\n• Lactosa: 4.3–5.0%; baja = aguado/mastitis.\n• Proteína: mín. 3.0% | Grasa: mín. 3.0% | Sólidos totales: 11.5–12.5% (bajos = aguado/descremado).",
+        shortA: "Acidez 13-17°D | pH 6.5-6.7 | Densidad 29-33°Q | Cloruros 0.08-0.12% | Reductasa >2-4h | Crioscopía -0.53 a -0.55°H | Lactosa 4.3-5% | Prot ≥3% | Grasa ≥3% | Sólidos 11.5-12.5%.",
+        trick: "Si todos los valores bajan juntos = la rebajaron con agua. Si sube pH y cloruros = mastitis."
+      },
+
+      // --- BLOQUE 6: ACEITES, NÉCTARES, VISCOSIDAD E INDICADORES (36-44) ---
+      {
+        id: 36,
+        bloque: 6,
+        sector: "Aceites, Néctares e Indicadores",
+        emoji: "🧪",
+        q: "¿Qué pruebas físicas y químicas se efectúan a los aceites y grasas?",
+        a: "• Físicas: índice de refracción, punto de fusión, punto de humo, densidad y color.\n• Químicas: índice de acidez, índice de peróxidos (rancidez oxidativa), índice de saponificación e índice de yodo (insaturaciones).",
+        shortA: "Físicas: refracción, fusión, humo, densidad. Químicas: acidez, peróxidos, saponificación y yodo.",
+        trick: "Peróxidos = oxidación/rancidez; Yodo = dobles enlaces (qué tan insaturado es)."
+      },
+      {
+        id: 37,
+        bloque: 6,
+        sector: "Aceites, Néctares e Indicadores",
+        emoji: "🧪",
+        q: "¿Qué diferencia existe entre el índice de saponificación y el índice de acidez en aceites?",
+        a: "El índice de acidez mide únicamente los ácidos grasos libres (indica rancidez hidrolítica); el índice de saponificación mide los ácidos grasos totales (libres + esterificados en triglicéridos) con KOH para estimar su peso molecular promedio.",
+        shortA: "Acidez mide solo ácidos grasos libres (rancidez); saponificación mide ácidos grasos totales (libres + triglicéridos).",
+        trick: "Acidez = solo los 'libres'; Saponificación = 'todos' (hace jabón con toda la grasa)."
+      },
+      {
+        id: 38,
+        bloque: 6,
+        sector: "Aceites, Néctares e Indicadores",
+        emoji: "🧪",
+        q: "Mencione las normas para los límites permisibles en néctares de manzana, durazno, guayaba, papaya y piña.",
+        a: "Norma general: NOM-173-SCFI-2009.\nNormas específicas:\n• Manzana: NMX-F-045\n• Piña: NMX-F-052\n• Guayaba: NMX-F-058\n• Durazno: NMX-F-062\n• Papaya: NMX-F-074",
+        shortA: "General: NOM-173-SCFI-2009 | Manzana NMX-F-045, Piña 052, Guayaba 058, Durazno 062, Papaya 074.",
+        trick: "Orden numérico ascendente: Manzana (45) → Piña (52) → Guayaba (58) → Durazno (62) → Papaya (74)."
+      },
+      {
+        id: 39,
+        bloque: 6,
+        sector: "Aceites, Néctares e Indicadores",
+        emoji: "🧪",
+        q: "¿Qué diferencias existen entre un jugo y un néctar?",
+        a: "El jugo es 100% líquido extraído directamente de fruta fresca sin agua ni azúcares añadidos; el néctar es una bebida formulada diluyendo jugo o pulpa de fruta con agua y azúcares añadidos (contiene aprox. 20% a 50% de fruta).",
+        shortA: "Jugo = 100% fruta sin agua ni azúcar añadida; Néctar = pulpa/jugo diluido con agua y azúcares (20-50% fruta).",
+        trick: "Jugo = puro 100%; Néctar = lleva agua y azúcar extra."
+      },
+      {
+        id: 40,
+        bloque: 6,
+        sector: "Aceites, Néctares e Indicadores",
+        emoji: "🧪",
+        q: "Menciona 6 alimentos que pueden medirse con un viscosímetro.",
+        a: "1) Miel, 2) Cátsup, 3) Yogur líquido, 4) Leche condensada, 5) Aceites comestibles y 6) Jarabes / Mayonesa.",
+        shortA: "Miel, cátsup, yogur líquido, leche condensada, aceites comestibles y jarabes/mayonesa.",
+        trick: "Piensa en alimentos líquidos o espesos que fluyen lento al servirlos."
+      },
+      {
+        id: 41,
+        bloque: 6,
+        sector: "Aceites, Néctares e Indicadores",
+        emoji: "🧪",
+        q: "¿Qué es un centiPoise y qué relación tiene con la viscosidad?",
+        a: "Es la unidad de medida de la viscosidad dinámica en el sistema CGS (1 cP = 1 mPa·s). Mide la resistencia interna de un fluido a fluir (el agua a 20 °C tiene ~1 cP; a mayor cP, más espeso es el alimento).",
+        shortA: "Unidad de viscosidad dinámica (1 cP = 1 mPa·s); a mayor cP, mayor espesor o resistencia a fluir.",
+        trick: "El agua vale 1 centiPoise; la miel tiene miles de centiPoise porque es súper espesa."
+      },
+      {
+        id: 42,
+        bloque: 6,
+        sector: "Aceites, Néctares e Indicadores",
+        emoji: "🧪",
+        q: "¿Qué diferencia existe entre un fluido newtoniano y un fluido no-newtoniano?",
+        a: "El newtoniano mantiene su viscosidad constante sin importar cuánto se agite o presione (agua, leche, aceite); el no-newtoniano cambia su viscosidad al agitarlo, batirlo o presionarlo (cátsup, mayonesa, yogur).",
+        shortA: "Newtoniano: viscosidad fija aunque lo agites (agua, aceite). No-newtoniano: cambia al agitarlo (cátsup, mayonesa).",
+        trick: "La cátsup no sale del bote hasta que la agitas o golpeas = fluido no-newtoniano."
+      },
+      {
+        id: 43,
+        bloque: 6,
+        sector: "Aceites, Néctares e Indicadores",
+        emoji: "🧪",
+        q: "¿Cómo se llaman los reactivos usados en la determinación de azúcares reductores con los cuales se obtiene la solución muestra y qué reactivos se usan para su preparación?",
+        a: "Se llaman Reactivos de Carrez:\n• Carrez I: solución acuosa de ferrocianuro de potasio (K₄[Fe(CN)₆]·3H₂O).\n• Carrez II: solución acuosa de acetato de zinc (Zn(CH₃COO)₂·2H₂O) o sulfato de zinc.\nSirven para precipitar proteínas y clarificar la muestra.",
+        shortA: "Reactivos de Carrez: Carrez I (ferrocianuro de potasio) y Carrez II (acetato o sulfato de zinc).",
+        trick: "Carrez = Clarificar la muestra para quitarle proteínas y turbidez antes de medir azúcar."
+      },
+      {
+        id: 44,
+        bloque: 6,
+        sector: "Aceites, Néctares e Indicadores",
+        emoji: "🧪",
+        q: "¿Qué indicadores se usan en las siguientes determinaciones? a) Azúcares reductores, b) Acidez titulable, c) Cloruros, d) Reductasa, e) Almidón.",
+        a: "a) Azúcares reductores: Azul de metileno\nb) Acidez titulable: Fenolftaleína\nc) Cloruros: Cromato de potasio (K₂CrO₄)\nd) Reductasa: Azul de metileno\ne) Almidón: Lugol (solución de yodo-yoduro de potasio)",
+        shortA: "a) Azúcares: Azul de metileno | b) Acidez: Fenolftaleína | c) Cloruros: Cromato de potasio | d) Reductasa: Azul de metileno | e) Almidón: Lugol.",
+        trick: "Azul de metileno se repite en azúcares y reductasa; Fenolftaleína = acidez; Lugol = almidón."
+      }
+    ];
+
+    /**
+     * PAREJAS PARA EL MINIJUEGO "CONECTA NOMBRES RAROS" (24 PAREJAS CLAVE)
+     */
+    const MATCH_PAIRS_DATA = [
+      { id: 1, term: "Método de Fehling", def: "Mide azúcares reductores (vira a rojo ladrillo)", hint: "FEhling = FUEGO (titulación en caliente de azúcares)." },
+      { id: 2, term: "Reacción de Maillard", def: "Dorado y aroma al calentar azúcar reductor + proteína", hint: "Lo que dora el pan tostado o la carne asada." },
+      { id: 3, term: "Grados Brabender (UB)", def: "Consistencia o resistencia al amasado de una harina", hint: "BRAbender = Fuerza de BRAzo para amasar (estándar 500 UB)." },
+      { id: 4, term: "Grados Quevenne (°Q)", def: "Milésimas de densidad de la leche arriba de 1.000", hint: "QUEvenne = ¿QUÉ tan densa/pesada viene la leche? (29-33 °Q)." },
+      { id: 5, term: "Grados Dornic (°D)", def: "Acidez titulable de la leche (normal 13 a 17 °D)", hint: "Dornic = Leche Dañada/agria si sube de 17." },
+      { id: 6, term: "Grados Horvet (°H)", def: "Punto de congelación de la leche (detecta agua)", hint: "Horvet = Hielo (crioscopía de la leche, -0.530 a -0.550 °H)." },
+      { id: 7, term: "Reactivos de Carrez I y II", def: "Clarifican la muestra precipitando proteínas (ferrocianuro + zinc)", hint: "Se usan antes de medir azúcares reductores." },
+      { id: 8, term: "centiPoise (cP)", def: "Unidad de viscosidad dinámica (resistencia a fluir)", hint: "El agua vale 1 cP; la miel tiene miles de cP." },
+      { id: 9, term: "NOM-051", def: "Etiquetado general de alimentos y sellos de advertencia", hint: "La norma de los octágonos negros en México." },
+      { id: 10, term: "NOM-142", def: "Clasificación y especificaciones de bebidas alcohólicas", hint: "Regula contenido alcohólico y límites de metanol." },
+      { id: 11, term: "NOM-155", def: "Especificaciones fisicoquímicas de la leche", hint: "La norma principal de la leche." },
+      { id: 12, term: "NOM-173", def: "Denominaciones de jugos, agua de coco y néctares", hint: "Diferencia entre jugo 100% fruta y néctar diluido." },
+      { id: 13, term: "NOM-201", def: "Límites sanitarios del agua embotellada", hint: "Dureza máx. 200 mg/L y alcalinidad máx. 300 mg/L." },
+      { id: 14, term: "Gluten (gliadina/glutenina)", def: "Proteína característica del trigo", hint: "Da elasticidad y fuerza a la masa del pan." },
+      { id: 15, term: "Zeína", def: "Proteína característica del maíz", hint: "Empieza con Z como la última letra de maíZ." },
+      { id: 16, term: "Oricenina", def: "Proteína característica del arroz", hint: "Viene de Oryza sativa (nombre científico del arroz)." },
+      { id: 17, term: "Farinógrafo", def: "Mide absorción de agua y estabilidad al amasado", hint: "'Farina' significa harina; mide cómo absorbe agua." },
+      { id: 18, term: "Alveógrafo", def: "Mide tenacidad (P), extensibilidad (L) y fuerza (W)", hint: "Infla una burbuja (alvéolo) con la masa." },
+      { id: 19, term: "Extensógrafo", def: "Mide resistencia al estiramiento de la masa en reposo", hint: "Su propio nombre lo dice: qué tanto se extiende." },
+      { id: 20, term: "Amilógrafo", def: "Mide viscosidad de la harina al calentarse (almidón)", hint: "'Amilo' = almidón gelatinizando con calor." },
+      { id: 21, term: "Fenolftaleína", def: "Indicador usado en acidez titulable", hint: "Vira a color rosa pálido al neutralizar ácidos." },
+      { id: 22, term: "Azul de metileno", def: "Indicador en azúcares reductores y reductasa en leche", hint: "Se decolora con las bacterias en la prueba de reductasa." },
+      { id: 23, term: "Cromato de potasio", def: "Indicador en la determinación de cloruros", hint: "Usado en el método de Mohr para cloruros." },
+      { id: 24, term: "Lugol", def: "Indicador para identificar almidón", hint: "Solución de yodo que pinta el almidón de azul-violeta." }
+    ];
+
+    // =========================================================
+    // ESTADO GLOBAL Y PERSISTENCIA EN LOCALSTORAGE
+    // =========================================================
+    const STORAGE_KEY = 'analisis_fisicoquimicos_u3_mastered';
+    const THEME_KEY = 'analisis_fisicoquimicos_u3_theme';
+
+    let masteredIds = new Set();
+    let currentTab = 'mapa';
+
+    // Estado Pestaña 1 (Mapa)
+    let mapaBloqueFilter = 'all';
+    let mapaSearchQuery = '';
+    let mapaOnlyPending = false;
+
+    // Estado Pestaña 2 (Flashcards)
+    let fcDeck = [...QUESTIONS_DATA];
+    let fcIndex = 0;
+    let fcFlipped = false;
+
+    // Estado Pestaña 3 (Conecta Nombres Raros)
+    let matchRoundPairs = [];
+    let matchSelectedLeft = null;
+    let matchSelectedRight = null;
+    let matchMatchedIds = new Set();
+    let matchStreak = 0;
+
+    // Estado Pestaña 4 (Simulador de Examen)
+    let examSelectedCount = 5;
+    let examQuestions = [];
+    let examCurrentIdx = 0;
+    let examScore = 0;
+    let examMissed = [];
+    let examAnswered = false;
+
+    // Cargar progreso guardado
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed)) {
+            masteredIds = new Set(parsed);
+          }
+        }
+        const savedTheme = localStorage.getItem(THEME_KEY);
+        if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+          document.getElementById('theme-icon').textContent = '☀️';
+        }
+      } catch (e) {
+        console.warn('No se pudo leer localStorage:', e);
+      }
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify([...masteredIds]));
+      } catch (e) {
+        console.warn('No se pudo guardar en localStorage:', e);
+      }
+      updateGlobalProgressUI();
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const colors = {
+        success: 'bg-emerald-600 text-white',
+        warning: 'bg-amber-600 text-white',
+        info: 'bg-slate-900 dark:bg-indigo-600 text-white'
+      };
+      toast.className = `${colors[type] || colors.info} px-4 py-2.5 rounded-2xl text-xs font-bold shadow-xl animate-enter text-center`;
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => toast.remove(), 260);
+      }, 2200);
+    }
+
+    function updateGlobalProgressUI() {
+      const count = masteredIds.size;
+      const total = QUESTIONS_DATA.length;
+      const pct = Math.round((count / total) * 100);
+
+      document.getElementById('mastered-count').textContent = count;
+      document.getElementById('mastered-percent').textContent = pct;
+      document.getElementById('global-progress-bar').style.width = `${pct}%`;
+
+      const emojiEl = document.getElementById('motivation-emoji');
+      const textEl = document.getElementById('motivation-text');
+
+      if (count === 0) {
+        emojiEl.textContent = '🌱';
+        textEl.textContent = '¡Tú puedes con estos nombres raros!';
+      } else if (count < 12) {
+        emojiEl.textContent = '🚀';
+        textEl.textContent = '¡Buen arranque! Paso a pasito se domina.';
+      } else if (count < 25) {
+        emojiEl.textContent = '🔥';
+        textEl.textContent = '¡Vas con todo! Ya llevas buen terreno.';
+      } else if (count < 44) {
+        emojiEl.textContent = '⭐';
+        textEl.textContent = '¡Casi lista para sacar 10 en el examen!';
+      } else {
+        emojiEl.textContent = '🏆';
+        textEl.textContent = '¡44 de 44 dominadas! Estás más que lista.';
+      }
+    }
+
+    function toggleMastered(id) {
+      if (masteredIds.has(id)) {
+        masteredIds.delete(id);
+        showToast(`Pregunta #${id} marcada para repaso`, 'warning');
+      } else {
+        masteredIds.add(id);
+        showToast(`¡Pregunta #${id} dominada! ✅`, 'success');
+      }
+      saveProgress();
+      renderMapaCards();
+    }
+
+    // =========================================================
+    // NAVEGACIÓN DE PESTAÑAS Y TEMA
+    // =========================================================
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        currentTab = target;
+
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          b.classList.remove('active', 'bg-indigo-600', 'text-white', 'shadow-sm', 'shadow-indigo-600/25');
+          b.classList.add('bg-slate-100', 'text-slate-600', 'dark:bg-slate-800/80', 'dark:text-slate-300');
+        });
+        btn.classList.add('active', 'bg-indigo-600', 'text-white', 'shadow-sm', 'shadow-indigo-600/25');
+        btn.classList.remove('bg-slate-100', 'text-slate-600', 'dark:bg-slate-800/80', 'dark:text-slate-300');
+
+        document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.add('hidden'));
+        document.getElementById(`tab-${target}`).classList.remove('hidden');
+
+        if (target === 'flashcards') rebuildFlashcardDeck(false);
+        if (target === 'conecta' && matchRoundPairs.length === 0) initMatchRound();
+      });
+    });
+
+    // Tema claro / oscuro
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      document.getElementById('theme-icon').textContent = isDark ? '☀️' : '🌙';
+      try {
+        localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+      } catch (e) {}
+    });
+
+    // Modal de reinicio de progreso
+    const confirmModal = document.getElementById('confirm-modal');
+    document.getElementById('reset-progress-btn').addEventListener('click', () => {
+      confirmModal.classList.remove('hidden');
+      confirmModal.classList.add('flex');
+    });
+    document.getElementById('cancel-reset-btn').addEventListener('click', () => {
+      confirmModal.classList.add('hidden');
+      confirmModal.classList.remove('flex');
+    });
+    document.getElementById('confirm-reset-btn').addEventListener('click', () => {
+      masteredIds.clear();
+      saveProgress();
+      renderMapaCards();
+      rebuildFlashcardDeck(false);
+      confirmModal.classList.add('hidden');
+      confirmModal.classList.remove('flex');
+      showToast('Progreso reiniciado desde cero 🔄', 'info');
+    });
+
+    // =========================================================
+    // PESTAÑA 1: MAPA DE ESTUDIO & TRUCOS
+    // =========================================================
+    function renderMapaCards() {
+      const container = document.getElementById('mapa-cards-container');
+      const query = mapaSearchQuery.trim().toLowerCase();
+
+      const filtered = QUESTIONS_DATA.filter(item => {
+        if (mapaBloqueFilter !== 'all' && String(item.bloque) !== mapaBloqueFilter) return false;
+        if (mapaOnlyPending && masteredIds.has(item.id)) return false;
+        if (query) {
+          const haystack = `${item.id} ${item.sector} ${item.q} ${item.a} ${item.trick}`.toLowerCase();
+          return haystack.includes(query);
+        }
+        return true;
+      });
+
+      document.getElementById('mapa-result-count').textContent =
+        `Mostrando ${filtered.length} ${filtered.length === 1 ? 'pregunta' : 'preguntas'}`;
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white dark:bg-navy-850 rounded-2xl border border-slate-200 dark:border-slate-800 p-8 text-center space-y-2">
+            <div class="text-3xl">🔎</div>
+            <p class="font-bold text-slate-800 dark:text-slate-200">No encontramos coincidencias con ese filtro</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Prueba limpiando el buscador o seleccionando "Todos (44)".</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map(item => {
+        const isMastered = masteredIds.has(item.id);
+        const formattedAnswer = item.a.replace(/\n/g, '<br/>');
+        return `
+          <article class="bg-white dark:bg-navy-850 rounded-2xl border ${isMastered ? 'border-emerald-400/70 dark:border-emerald-700/70' : 'border-slate-200/80 dark:border-slate-800'} p-4 sm:p-5 shadow-sm transition">
+            <div class="flex items-start justify-between gap-2 mb-2.5">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="px-2.5 py-0.5 rounded-lg text-xs font-extrabold bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">
+                  #${item.id}
+                </span>
+                <span class="text-xs font-bold text-slate-500 dark:text-slate-400">
+                  ${item.emoji} ${item.sector}
+                </span>
+              </div>
+              <button
+                onclick="toggleMastered(${item.id})"
+                class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-extrabold transition ${
+                  isMastered
+                    ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-300/70 dark:border-emerald-700/60'
+                    : 'bg-slate-100 hover:bg-indigo-50 text-slate-600 hover:text-indigo-700 dark:bg-slate-800 dark:hover:bg-indigo-950/60 dark:text-slate-300'
+                }"
+              >
+                ${isMastered ? 'Dominada ✅' : 'Marcar dominada'}
+              </button>
+            </div>
+
+            <h3 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white leading-snug mb-2.5">
+              ${item.q}
+            </h3>
+
+            <div class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed bg-slate-50 dark:bg-navy-900/70 rounded-xl p-3 border border-slate-100 dark:border-slate-800/80 mb-3">
+              ${formattedAnswer}
+            </div>
+
+            <div class="bg-amber-50/90 dark:bg-amber-950/35 border border-amber-200/80 dark:border-amber-800/50 rounded-xl p-3 flex items-start gap-2">
+              <span class="text-base leading-none mt-0.5">💡</span>
+              <div class="text-xs text-amber-900 dark:text-amber-200 leading-snug">
+                <span class="font-extrabold">Truco de Memoria: </span>${item.trick}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // Eventos de filtro en Mapa
+    document.querySelectorAll('.bloque-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        mapaBloqueFilter = chip.dataset.bloque;
+        document.querySelectorAll('.bloque-chip').forEach(c => {
+          c.classList.remove('active', 'bg-indigo-600', 'text-white', 'font-bold');
+          c.classList.add('bg-slate-100', 'dark:bg-slate-800', 'text-slate-600', 'dark:text-slate-300', 'font-semibold');
+        });
+        chip.classList.add('active', 'bg-indigo-600', 'text-white', 'font-bold');
+        chip.classList.remove('bg-slate-100', 'dark:bg-slate-800', 'text-slate-600', 'dark:text-slate-300', 'font-semibold');
+        renderMapaCards();
+      });
+    });
+
+    const mapaSearchInput = document.getElementById('mapa-search');
+    const clearSearchBtn = document.getElementById('clear-search-btn');
+    mapaSearchInput.addEventListener('input', (e) => {
+      mapaSearchQuery = e.target.value;
+      clearSearchBtn.classList.toggle('hidden', !mapaSearchQuery);
+      renderMapaCards();
+    });
+    clearSearchBtn.addEventListener('click', () => {
+      mapaSearchQuery = '';
+      mapaSearchInput.value = '';
+      clearSearchBtn.classList.add('hidden');
+      renderMapaCards();
+    });
+
+    document.getElementById('mapa-only-pending').addEventListener('change', (e) => {
+      mapaOnlyPending = e.target.checked;
+      renderMapaCards();
+    });
+
+    // =========================================================
+    // PESTAÑA 2: FLASHCARDS LEITNER (RECUERDO ACTIVO 3D)
+    // =========================================================
+    function rebuildFlashcardDeck(shuffle = false) {
+      const bloqueVal = document.getElementById('fc-bloque-select').value;
+      const onlyFailed = document.getElementById('fc-only-failed').checked;
+
+      let list = QUESTIONS_DATA.filter(item => {
+        if (bloqueVal !== 'all' && String(item.bloque) !== bloqueVal) return false;
+        if (onlyFailed && masteredIds.has(item.id)) return false;
+        return true;
+      });
+
+      if (shuffle) {
+        for (let i = list.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [list[i], list[j]] = [list[j], list[i]];
+        }
+      }
+
+      fcDeck = list;
+      fcIndex = 0;
+      fcFlipped = false;
+      renderFlashcard();
+    }
+
+    function renderFlashcard() {
+      const stage = document.getElementById('fc-stage');
+      const emptyState = document.getElementById('fc-empty-state');
+      const controls = document.getElementById('fc-controls');
+      const counter = document.getElementById('fc-counter');
+      const cardEl = document.getElementById('fc-card');
+
+      cardEl.classList.toggle('rotate-y-180', fcFlipped);
+
+      if (fcDeck.length === 0) {
+        stage.classList.add('hidden');
+        controls.classList.add('hidden');
+        emptyState.classList.remove('hidden');
+        counter.textContent = '0 tarjetas';
+        return;
+      }
+
+      stage.classList.remove('hidden');
+      controls.classList.remove('hidden');
+      emptyState.classList.add('hidden');
+
+      if (fcIndex >= fcDeck.length) fcIndex = 0;
+      if (fcIndex < 0) fcIndex = fcDeck.length - 1;
+
+      const card = fcDeck[fcIndex];
+      const isMastered = masteredIds.has(card.id);
+
+      counter.textContent = `Tarjeta ${fcIndex + 1} de ${fcDeck.length}`;
+      document.getElementById('fc-front-badge').textContent = `${card.emoji} ${card.sector}`;
+      document.getElementById('fc-front-status').textContent = isMastered ? `Pregunta #${card.id} ✅` : `Pregunta #${card.id}`;
+      document.getElementById('fc-question').textContent = card.q;
+
+      document.getElementById('fc-back-num').textContent = `#${card.id}`;
+      document.getElementById('fc-answer').innerHTML = card.a.replace(/\n/g, '<br/>');
+      document.getElementById('fc-trick').textContent = card.trick;
+    }
+
+    document.getElementById('fc-card').addEventListener('click', () => {
+      fcFlipped = !fcFlipped;
+      document.getElementById('fc-card').classList.toggle('rotate-y-180', fcFlipped);
+    });
+    document.getElementById('fc-flip-btn').addEventListener('click', () => {
+      fcFlipped = !fcFlipped;
+      document.getElementById('fc-card').classList.toggle('rotate-y-180', fcFlipped);
+    });
+
+    document.getElementById('fc-prev-btn').addEventListener('click', () => {
+      fcFlipped = false;
+      fcIndex = (fcIndex - 1 + fcDeck.length) % fcDeck.length;
+      renderFlashcard();
+    });
+    document.getElementById('fc-next-btn').addEventListener('click', () => {
+      fcFlipped = false;
+      fcIndex = (fcIndex + 1) % fcDeck.length;
+      renderFlashcard();
+    });
+
+    // Leitner: "Todavía me falla" -> la manda más atrás en la cola para volverla a preguntar
+    document.getElementById('fc-fail-btn').addEventListener('click', () => {
+      if (fcDeck.length === 0) return;
+      const current = fcDeck[fcIndex];
+      if (masteredIds.has(current.id)) {
+        masteredIds.delete(current.id);
+        saveProgress();
+      }
+      // Reinsertar 2 o 3 posiciones adelante en la sesión actual
+      fcDeck.splice(fcIndex, 1);
+      const reinsertPos = Math.min(fcDeck.length, fcIndex + 2);
+      fcDeck.splice(reinsertPos, 0, current);
+
+      fcFlipped = false;
+      showToast('La volvemos a repasar en un momento 🔁', 'warning');
+      renderFlashcard();
+    });
+
+    // Leitner: "¡Ya me la sé!" -> la marca dominada
+    document.getElementById('fc-pass-btn').addEventListener('click', () => {
+      if (fcDeck.length === 0) return;
+      const current = fcDeck[fcIndex];
+      masteredIds.add(current.id);
+      saveProgress();
+      showToast(`¡Excelente! Pregunta #${current.id} dominada ✅`, 'success');
+
+      const onlyFailed = document.getElementById('fc-only-failed').checked;
+      if (onlyFailed) {
+        fcDeck.splice(fcIndex, 1);
+      } else {
+        fcIndex = (fcIndex + 1) % fcDeck.length;
+      }
+      fcFlipped = false;
+      renderFlashcard();
+    });
+
+    document.getElementById('fc-bloque-select').addEventListener('change', () => rebuildFlashcardDeck(false));
+    document.getElementById('fc-only-failed').addEventListener('change', () => rebuildFlashcardDeck(false));
+    document.getElementById('fc-shuffle-btn').addEventListener('click', () => {
+      rebuildFlashcardDeck(true);
+      showToast('Tarjetas barajadas 🔀', 'info');
+    });
+
+    // =========================================================
+    // PESTAÑA 3: CONECTA NOMBRES RAROS (MINIJUEGO)
+    // =========================================================
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function initMatchRound() {
+      matchSelectedLeft = null;
+      matchSelectedRight = null;
+      matchMatchedIds.clear();
+      document.getElementById('match-hint-box').classList.add('hidden');
+      document.getElementById('match-complete-card').classList.add('hidden');
+      document.getElementById('match-board').classList.remove('hidden');
+
+      matchRoundPairs = shuffleArray(MATCH_PAIRS_DATA).slice(0, 6);
+      renderMatchBoard();
+    }
+
+    function renderMatchBoard() {
+      const leftCol = document.getElementById('match-left-col');
+      const rightCol = document.getElementById('match-right-col');
+
+      const leftItems = matchRoundPairs;
+      // Mantener orden mezclado consistente durante la ronda
+      if (!renderMatchBoard.rightOrder || renderMatchBoard.roundRef !== matchRoundPairs) {
+        renderMatchBoard.rightOrder = shuffleArray(matchRoundPairs);
+        renderMatchBoard.roundRef = matchRoundPairs;
+      }
+
+      leftCol.innerHTML = leftItems.map(item => {
+        const matched = matchMatchedIds.has(item.id);
+        const selected = matchSelectedLeft === item.id;
+        return `
+          <button
+            data-id="${item.id}"
+            ${matched ? 'disabled' : ''}
+            class="match-left-btn w-full text-left p-3.5 rounded-2xl border-2 text-xs sm:text-sm font-extrabold transition ${
+              matched
+                ? 'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-400 dark:border-emerald-700 text-emerald-700 dark:text-emerald-300 opacity-75'
+                : selected
+                  ? 'bg-indigo-600 border-indigo-600 text-white shadow-md shadow-indigo-600/25'
+                  : 'bg-white dark:bg-navy-850 border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 hover:border-indigo-400'
+            }"
+          >
+            ${matched ? '✅ ' : ''}${item.term}
+          </button>
+        `;
+      }).join('');
+
+      rightCol.innerHTML = renderMatchBoard.rightOrder.map(item => {
+        const matched = matchMatchedIds.has(item.id);
+        const selected = matchSelectedRight === item.id;
+        return `
+          <button
+            data-id="${item.id}"
+            ${matched ? 'disabled' : ''}
+            class="match-right-btn w-full text-left p-3.5 rounded-2xl border-2 text-xs sm:text-sm font-medium leading-snug transition ${
+              matched
+                ? 'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-400 dark:border-emerald-700 text-emerald-800 dark:text-emerald-200 opacity-75'
+                : selected
+                  ? 'bg-indigo-600 border-indigo-600 text-white shadow-md shadow-indigo-600/25'
+                  : 'bg-white dark:bg-navy-850 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-indigo-400'
+            }"
+          >
+            ${item.def}
+          </button>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.match-left-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          matchSelectedLeft = Number(btn.dataset.id);
+          checkMatchSelection();
+        });
+      });
+
+      document.querySelectorAll('.match-right-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          matchSelectedRight = Number(btn.dataset.id);
+          checkMatchSelection();
+        });
+      });
+    }
+
+    function checkMatchSelection() {
+      renderMatchBoard();
+      if (matchSelectedLeft === null || matchSelectedRight === null) return;
+
+      if (matchSelectedLeft === matchSelectedRight) {
+        // ¡Acierto!
+        matchMatchedIds.add(matchSelectedLeft);
+        matchStreak += 1;
+        document.getElementById('match-streak').textContent = matchStreak;
+        document.getElementById('match-hint-box').classList.add('hidden');
+        matchSelectedLeft = null;
+        matchSelectedRight = null;
+        renderMatchBoard();
+
+        if (matchMatchedIds.size === matchRoundPairs.length) {
+          setTimeout(() => {
+            document.getElementById('match-board').classList.add('hidden');
+            document.getElementById('match-complete-card').classList.remove('hidden');
+          }, 350);
+        }
+      } else {
+        // Error: mostrar pista del término izquierdo y vibrar
+        const leftObj = matchRoundPairs.find(p => p.id === matchSelectedLeft);
+        matchStreak = 0;
+        document.getElementById('match-streak').textContent = matchStreak;
+
+        if (leftObj) {
+          document.getElementById('match-hint-text').textContent = `${leftObj.term}: ${leftObj.hint}`;
+          document.getElementById('match-hint-box').classList.remove('hidden');
+        }
+
+        const board = document.getElementById('match-board');
+        board.classList.add('animate-shake');
+        setTimeout(() => {
+          board.classList.remove('animate-shake');
+          matchSelectedLeft = null;
+          matchSelectedRight = null;
+          renderMatchBoard();
+        }, 420);
+      }
+    }
+
+    document.getElementById('match-new-round-btn').addEventListener('click', initMatchRound);
+    document.getElementById('match-next-round-btn').addEventListener('click', initMatchRound);
+
+    // =========================================================
+    // PESTAÑA 4: SIMULADOR DE EXAMEN
+    // =========================================================
+    document.querySelectorAll('.exam-mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        examSelectedCount = Number(btn.dataset.count);
+        document.querySelectorAll('.exam-mode-btn').forEach(b => {
+          b.classList.remove('active', 'border-indigo-600', 'bg-indigo-50/70', 'dark:bg-indigo-950/60');
+          b.classList.add('border-slate-200', 'dark:border-slate-700', 'bg-slate-50', 'dark:bg-navy-900');
+        });
+        btn.classList.add('active', 'border-indigo-600', 'bg-indigo-50/70', 'dark:bg-indigo-950/60');
+        btn.classList.remove('border-slate-200', 'dark:border-slate-700', 'bg-slate-50', 'dark:bg-navy-900');
+      });
+    });
+
+    function startExam(customPool = null) {
+      let pool = customPool;
+      if (!pool) {
+        const sectorVal = document.getElementById('exam-sector-select').value;
+        const base = sectorVal === 'all'
+          ? QUESTIONS_DATA
+          : QUESTIONS_DATA.filter(q => String(q.bloque) === sectorVal);
+        pool = shuffleArray(base).slice(0, Math.min(examSelectedCount, base.length));
+      }
+
+      examQuestions = pool;
+      examCurrentIdx = 0;
+      examScore = 0;
+      examMissed = [];
+
+      document.getElementById('exam-setup').classList.add('hidden');
+      document.getElementById('exam-results').classList.add('hidden');
+      document.getElementById('exam-active').classList.remove('hidden');
+
+      renderExamQuestion();
+    }
+
+    function buildOptionsForQuestion(questionObj) {
+      // Buscar 3 distractores plausibles del mismo bloque primero y luego del resto
+      const sameBloque = QUESTIONS_DATA.filter(q => q.id !== questionObj.id && q.bloque === questionObj.bloque);
+      const otherBloques = QUESTIONS_DATA.filter(q => q.id !== questionObj.id && q.bloque !== questionObj.bloque);
+      const distractors = [...shuffleArray(sameBloque), ...shuffleArray(otherBloques)]
+        .slice(0, 3)
+        .map(d => d.shortA);
+
+      const allOpts = shuffleArray([
+        { text: questionObj.shortA, correct: true },
+        ...distractors.map(t => ({ text: t, correct: false }))
+      ]);
+      return allOpts;
+    }
+
+    function renderExamQuestion() {
+      examAnswered = false;
+      const qObj = examQuestions[examCurrentIdx];
+      const total = examQuestions.length;
+
+      document.getElementById('exam-progress-label').textContent = `Pregunta ${examCurrentIdx + 1} de ${total}`;
+      document.getElementById('exam-score-live').textContent = `Aciertos: ${examScore}`;
+      document.getElementById('exam-progress-bar').style.width = `${((examCurrentIdx + 1) / total) * 100}%`;
+      document.getElementById('exam-q-badge').textContent = `${qObj.emoji} ${qObj.sector} • #${qObj.id}`;
+      document.getElementById('exam-question-text').textContent = qObj.q;
+
+      const feedbackEl = document.getElementById('exam-feedback');
+      feedbackEl.classList.add('hidden');
+      document.getElementById('exam-next-btn').classList.add('hidden');
+
+      const options = buildOptionsForQuestion(qObj);
+      const optsContainer = document.getElementById('exam-options-container');
+
+      optsContainer.innerHTML = options.map((opt, idx) => `
+        <button
+          data-correct="${opt.correct}"
+          class="exam-opt-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-navy-900/80 hover:border-indigo-400 text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100 transition flex items-start gap-3"
+        >
+          <span class="shrink-0 w-6 h-6 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-xs font-extrabold text-indigo-600 dark:text-indigo-400">
+            ${String.fromCharCode(65 + idx)}
+          </span>
+          <span class="leading-snug pt-0.5">${opt.text}</span>
+        </button>
+      `).join('');
+
+      document.querySelectorAll('.exam-opt-btn').forEach(btn => {
+        btn.addEventListener('click', () => handleExamAnswer(btn, qObj));
+      });
+    }
+
+    function handleExamAnswer(selectedBtn, qObj) {
+      if (examAnswered) return;
+      examAnswered = true;
+
+      const isCorrect = selectedBtn.dataset.correct === 'true';
+      const allBtns = document.querySelectorAll('.exam-opt-btn');
+
+      allBtns.forEach(b => {
+        b.disabled = true;
+        if (b.dataset.correct === 'true') {
+          b.classList.remove('border-slate-200', 'dark:border-slate-700', 'bg-slate-50/70', 'dark:bg-navy-900/80');
+          b.classList.add('border-emerald-500', 'bg-emerald-50', 'dark:bg-emerald-950/60', 'text-emerald-900', 'dark:text-emerald-200');
+        }
+      });
+
+      const feedbackEl = document.getElementById('exam-feedback');
+      const fbTitle = document.getElementById('exam-feedback-title');
+      const fbBody = document.getElementById('exam-feedback-body');
+      const fbTrick = document.getElementById('exam-feedback-trick');
+
+      feedbackEl.classList.remove('hidden', 'bg-emerald-50', 'dark:bg-emerald-950/50', 'border-emerald-200', 'bg-rose-50', 'dark:bg-rose-950/50', 'border-rose-200');
+
+      if (isCorrect) {
+        examScore += 1;
+        masteredIds.add(qObj.id);
+        saveProgress();
+        document.getElementById('exam-score-live').textContent = `Aciertos: ${examScore}`;
+
+        feedbackEl.classList.add('bg-emerald-50', 'dark:bg-emerald-950/50', 'border', 'border-emerald-300', 'dark:border-emerald-800', 'text-emerald-900', 'dark:text-emerald-200');
+        fbTitle.textContent = '✅ ¡Correcto! Respuesta completa:';
+        fbBody.innerHTML = qObj.a.replace(/\n/g, '<br/>');
+        fbTrick.textContent = `💡 Truco: ${qObj.trick}`;
+      } else {
+        selectedBtn.classList.remove('border-slate-200', 'dark:border-slate-700');
+        selectedBtn.classList.add('border-rose-500', 'bg-rose-50', 'dark:bg-rose-950/60', 'text-rose-900', 'dark:text-rose-200');
+        examMissed.push(qObj);
+
+        feedbackEl.classList.add('bg-rose-50', 'dark:bg-rose-950/50', 'border', 'border-rose-300', 'dark:border-rose-800', 'text-rose-900', 'dark:text-rose-200');
+        fbTitle.textContent = '❌ Casi, revisa la respuesta exacta:';
+        fbBody.innerHTML = qObj.a.replace(/\n/g, '<br/>');
+        fbTrick.textContent = `💡 Truco para no olvidarla: ${qObj.trick}`;
+      }
+
+      const nextBtn = document.getElementById('exam-next-btn');
+      nextBtn.textContent = examCurrentIdx + 1 === examQuestions.length ? 'Ver calificación final 🏆' : 'Siguiente pregunta →';
+      nextBtn.classList.remove('hidden');
+    }
+
+    document.getElementById('exam-next-btn').addEventListener('click', () => {
+      if (examCurrentIdx + 1 < examQuestions.length) {
+        examCurrentIdx += 1;
+        renderExamQuestion();
+      } else {
+        finishExam();
+      }
+    });
+
+    function finishExam() {
+      document.getElementById('exam-active').classList.add('hidden');
+      document.getElementById('exam-results').classList.remove('hidden');
+
+      const total = examQuestions.length;
+      const grade = ((examScore / total) * 10).toFixed(1);
+
+      document.getElementById('exam-grade').textContent = grade;
+      document.getElementById('exam-result-summary').textContent =
+        `Respondiste correctamente ${examScore} de ${total} preguntas.`;
+
+      const emojiEl = document.getElementById('exam-result-emoji');
+      const titleEl = document.getElementById('exam-result-title');
+
+      if (grade >= 9) {
+        emojiEl.textContent = '🏆🎉';
+        titleEl.textContent = '¡Imparable! Ya tienes nivel de 10';
+      } else if (grade >= 7) {
+        emojiEl.textContent = '👏✨';
+        titleEl.textContent = '¡Muy bien! Ya aprobaste con seguridad';
+      } else {
+        emojiEl.textContent = '💪📚';
+        titleEl.textContent = '¡Buen entrenamiento! Repasa las que fallaron';
+      }
+
+      const retryBtn = document.getElementById('exam-retry-failed-btn');
+      const missedList = document.getElementById('exam-missed-list');
+
+      if (examMissed.length > 0) {
+        retryBtn.classList.remove('hidden');
+        missedList.innerHTML = `
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400 px-1 pt-2">
+            Preguntas para reforzar (${examMissed.length}):
+          </h4>
+          ${examMissed.map(m => `
+            <div class="bg-white dark:bg-navy-850 rounded-2xl border border-rose-200 dark:border-rose-900/60 p-4 space-y-2">
+              <div class="text-xs font-bold text-rose-600 dark:text-rose-400">#${m.id} • ${m.sector}</div>
+              <div class="text-sm font-extrabold text-slate-900 dark:text-white">${m.q}</div>
+              <div class="text-xs text-slate-700 dark:text-slate-300">${m.a.replace(/\n/g, '<br/>')}</div>
+              <div class="text-xs font-semibold text-amber-700 dark:text-amber-300">💡 ${m.trick}</div>
+            </div>
+          `).join('')}
+        `;
+      } else {
+        retryBtn.classList.add('hidden');
+        missedList.innerHTML = '';
+      }
+    }
+
+    document.getElementById('start-exam-btn').addEventListener('click', () => startExam());
+    document.getElementById('exam-restart-btn').addEventListener('click', () => {
+      document.getElementById('exam-results').classList.add('hidden');
+      document.getElementById('exam-setup').classList.remove('hidden');
+    });
+    document.getElementById('exam-retry-failed-btn').addEventListener('click', () => {
+      if (examMissed.length > 0) startExam(shuffleArray(examMissed));
+    });
+
+    // =========================================================
+    // PESTAÑA 5: FILTRO RÁPIDO EN TABLA EXPRESS
+    // =========================================================
+    document.getElementById('tabla-search').addEventListener('input', (e) => {
+      const term = e.target.value.trim().toLowerCase();
+      document.querySelectorAll('.express-row').forEach(row => {
+        const match = row.textContent.toLowerCase().includes(term);
+        row.classList.toggle('hidden', !match);
+      });
+    });
+
+    // =========================================================
+    // INICIALIZACIÓN
+    // =========================================================
+    loadState();
+    updateGlobalProgressUI();
+    renderMapaCards();
+  </script>
+</body>
+</html>
